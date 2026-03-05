@@ -30,7 +30,7 @@ module pe #(
             
             // 2. Accumulate at FULL precision
             // Sign-extend the 32-bit product to 48-bits automatically
-            acc <= acc + product; 
+            acc <= acc + {{ACC_WIDTH-2*N{1'b0}},product}; 
 
             // 3. Pass data to neighbors (Systolic Array movement)
             outA <= inA;

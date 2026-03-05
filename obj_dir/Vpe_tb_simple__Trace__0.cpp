@@ -1,0 +1,242 @@
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Tracing implementation internals
+#include "verilated_vcd_c.h"
+#include "Vpe_tb_simple__Syms.h"
+
+
+void Vpe_tb_simple___024root__trace_chg_0_sub_0(Vpe_tb_simple___024root* vlSelf, VerilatedVcd::Buffer* bufp);
+
+void Vpe_tb_simple___024root__trace_chg_0(void* voidSelf, VerilatedVcd::Buffer* bufp) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vpe_tb_simple___024root__trace_chg_0\n"); );
+    // Init
+    Vpe_tb_simple___024root* const __restrict vlSelf VL_ATTR_UNUSED = static_cast<Vpe_tb_simple___024root*>(voidSelf);
+    Vpe_tb_simple__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    if (VL_UNLIKELY(!vlSymsp->__Vm_activity)) return;
+    // Body
+    Vpe_tb_simple___024root__trace_chg_0_sub_0((&vlSymsp->TOP), bufp);
+}
+
+void Vpe_tb_simple___024root__trace_chg_0_sub_0(Vpe_tb_simple___024root* vlSelf, VerilatedVcd::Buffer* bufp) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vpe_tb_simple___024root__trace_chg_0_sub_0\n"); );
+    Vpe_tb_simple__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Init
+    uint32_t* const oldp VL_ATTR_UNUSED = bufp->oldp(vlSymsp->__Vm_baseCode + 1);
+    VlWide<3>/*95:0*/ __Vtemp_1;
+    VlWide<3>/*95:0*/ __Vtemp_2;
+    VlWide<3>/*95:0*/ __Vtemp_5;
+    VlWide<3>/*95:0*/ __Vtemp_7;
+    // Body
+    if (VL_UNLIKELY(((vlSelfRef.__Vm_traceActivity[1U] 
+                      | vlSelfRef.__Vm_traceActivity
+                      [2U])))) {
+        bufp->chgBit(oldp+0,(vlSelfRef.pe_tb_simple__DOT__rst_n));
+        bufp->chgSData(oldp+1,(vlSelfRef.pe_tb_simple__DOT__inA),16);
+        bufp->chgSData(oldp+2,(vlSelfRef.pe_tb_simple__DOT__inB),16);
+        bufp->chgBit(oldp+3,(vlSelfRef.pe_tb_simple__DOT__flush_acc));
+        bufp->chgBit(oldp+4,(vlSelfRef.pe_tb_simple__DOT__in_valid));
+        bufp->chgQData(oldp+5,(vlSelfRef.pe_tb_simple__DOT__acc_r),40);
+        bufp->chgIData(oldp+7,(VL_MULS_III(32, VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inA)), 
+                                           VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))),32);
+        __Vtemp_1[0U] = (((IData)((((QData)((IData)(
+                                                    (((IData)(vlSelfRef.pe_tb_simple__DOT__inA) 
+                                                      << 0x10U) 
+                                                     | (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))) 
+                                    << 0x20U) | (QData)((IData)(
+                                                                VL_MULS_III(32, 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inA)), 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inB))))))) 
+                          << 1U) | (IData)(vlSelfRef.pe_tb_simple__DOT__in_valid));
+        __Vtemp_1[1U] = (((IData)((((QData)((IData)(
+                                                    (((IData)(vlSelfRef.pe_tb_simple__DOT__inA) 
+                                                      << 0x10U) 
+                                                     | (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))) 
+                                    << 0x20U) | (QData)((IData)(
+                                                                VL_MULS_III(32, 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inA)), 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inB))))))) 
+                          >> 0x1fU) | ((IData)(((((QData)((IData)(
+                                                                  (((IData)(vlSelfRef.pe_tb_simple__DOT__inA) 
+                                                                    << 0x10U) 
+                                                                   | (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))) 
+                                                  << 0x20U) 
+                                                 | (QData)((IData)(
+                                                                   VL_MULS_III(32, 
+                                                                               VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inA)), 
+                                                                               VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))))) 
+                                                >> 0x20U)) 
+                                       << 1U));
+        __Vtemp_1[2U] = ((IData)(((((QData)((IData)(
+                                                    (((IData)(vlSelfRef.pe_tb_simple__DOT__inA) 
+                                                      << 0x10U) 
+                                                     | (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))) 
+                                    << 0x20U) | (QData)((IData)(
+                                                                VL_MULS_III(32, 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inA)), 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))))) 
+                                  >> 0x20U)) >> 0x1fU);
+        bufp->chgWData(oldp+8,(__Vtemp_1),65);
+    }
+    if (VL_UNLIKELY((vlSelfRef.__Vm_traceActivity[3U]))) {
+        bufp->chgSData(oldp+11,((0xffffU & ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff2__DOT__dout_i[2U] 
+                                             << 0xfU) 
+                                            | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff2__DOT__dout_i[1U] 
+                                               >> 0x11U)))),16);
+        bufp->chgSData(oldp+12,((0xffffU & (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff2__DOT__dout_i[1U] 
+                                            >> 1U))),16);
+        bufp->chgIData(oldp+13,(((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff2__DOT__dout_i[1U] 
+                                  << 0x1fU) | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff2__DOT__dout_i[0U] 
+                                               >> 1U))),32);
+        bufp->chgBit(oldp+14,((1U & vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff2__DOT__dout_i[0U])));
+        bufp->chgQData(oldp+15,(vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc),40);
+        bufp->chgBit(oldp+17,((1U & vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[0U])));
+        bufp->chgQData(oldp+18,((((QData)((IData)((0xffU 
+                                                   & (- (IData)(
+                                                                (1U 
+                                                                 & vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U])))))) 
+                                  << 0x20U) | (QData)((IData)(
+                                                              ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                                                << 0x1fU) 
+                                                               | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[0U] 
+                                                                  >> 1U)))))),40);
+        bufp->chgQData(oldp+20,(vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc_next),40);
+        bufp->chgBit(oldp+22,(VL_LTS_IQQ(40, 0x7fffffffULL, vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc_next)));
+        bufp->chgBit(oldp+23,(VL_GTS_IQQ(40, 0xff80000000ULL, vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc_next)));
+        bufp->chgSData(oldp+24,((0xffffU & ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[2U] 
+                                             << 0xfU) 
+                                            | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                               >> 0x11U)))),16);
+        bufp->chgSData(oldp+25,((0xffffU & (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                            >> 1U))),16);
+        bufp->chgIData(oldp+26,(((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                  << 0x1fU) | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[0U] 
+                                               >> 1U))),32);
+        bufp->chgWData(oldp+27,(vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i),65);
+        __Vtemp_2[0U] = (((IData)((((QData)((IData)(
+                                                    ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[2U] 
+                                                      << 0x1fU) 
+                                                     | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                                        >> 1U)))) 
+                                    << 0x20U) | (QData)((IData)(vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc)))) 
+                          << 1U) | (1U & vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[0U]));
+        __Vtemp_2[1U] = (((IData)((((QData)((IData)(
+                                                    ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[2U] 
+                                                      << 0x1fU) 
+                                                     | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                                        >> 1U)))) 
+                                    << 0x20U) | (QData)((IData)(vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc)))) 
+                          >> 0x1fU) | ((IData)(((((QData)((IData)(
+                                                                  ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[2U] 
+                                                                    << 0x1fU) 
+                                                                   | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                                                      >> 1U)))) 
+                                                  << 0x20U) 
+                                                 | (QData)((IData)(vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc))) 
+                                                >> 0x20U)) 
+                                       << 1U));
+        __Vtemp_2[2U] = ((IData)(((((QData)((IData)(
+                                                    ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[2U] 
+                                                      << 0x1fU) 
+                                                     | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                                        >> 1U)))) 
+                                    << 0x20U) | (QData)((IData)(vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc))) 
+                                  >> 0x20U)) >> 0x1fU);
+        bufp->chgWData(oldp+30,(__Vtemp_2),65);
+        bufp->chgWData(oldp+33,(vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff2__DOT__dout_i),65);
+        if ((1U & vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[0U])) {
+            __Vtemp_5[0U] = (((IData)((((QData)((IData)(
+                                                        ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[2U] 
+                                                          << 0x1fU) 
+                                                         | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                                            >> 1U)))) 
+                                        << 0x20U) | (QData)((IData)(vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc)))) 
+                              << 1U) | (1U & vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[0U]));
+            __Vtemp_5[1U] = (((IData)((((QData)((IData)(
+                                                        ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[2U] 
+                                                          << 0x1fU) 
+                                                         | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                                            >> 1U)))) 
+                                        << 0x20U) | (QData)((IData)(vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc)))) 
+                              >> 0x1fU) | ((IData)(
+                                                   ((((QData)((IData)(
+                                                                      ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[2U] 
+                                                                        << 0x1fU) 
+                                                                       | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                                                          >> 1U)))) 
+                                                      << 0x20U) 
+                                                     | (QData)((IData)(vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc))) 
+                                                    >> 0x20U)) 
+                                           << 1U));
+            __Vtemp_5[2U] = ((IData)(((((QData)((IData)(
+                                                        ((vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[2U] 
+                                                          << 0x1fU) 
+                                                         | (vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U] 
+                                                            >> 1U)))) 
+                                        << 0x20U) | (QData)((IData)(vlSelfRef.pe_tb_simple__DOT__dut__DOT__acc))) 
+                                      >> 0x20U)) >> 0x1fU);
+        } else {
+            __Vtemp_5[0U] = vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff2__DOT__dout_i[0U];
+            __Vtemp_5[1U] = vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff2__DOT__dout_i[1U];
+            __Vtemp_5[2U] = vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff2__DOT__dout_i[2U];
+        }
+        bufp->chgWData(oldp+36,(__Vtemp_5),65);
+    }
+    bufp->chgBit(oldp+39,(vlSelfRef.pe_tb_simple__DOT__clk));
+    if (vlSelfRef.pe_tb_simple__DOT__in_valid) {
+        __Vtemp_7[0U] = (((IData)((((QData)((IData)(
+                                                    (((IData)(vlSelfRef.pe_tb_simple__DOT__inA) 
+                                                      << 0x10U) 
+                                                     | (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))) 
+                                    << 0x20U) | (QData)((IData)(
+                                                                VL_MULS_III(32, 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inA)), 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inB))))))) 
+                          << 1U) | (IData)(vlSelfRef.pe_tb_simple__DOT__in_valid));
+        __Vtemp_7[1U] = (((IData)((((QData)((IData)(
+                                                    (((IData)(vlSelfRef.pe_tb_simple__DOT__inA) 
+                                                      << 0x10U) 
+                                                     | (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))) 
+                                    << 0x20U) | (QData)((IData)(
+                                                                VL_MULS_III(32, 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inA)), 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inB))))))) 
+                          >> 0x1fU) | ((IData)(((((QData)((IData)(
+                                                                  (((IData)(vlSelfRef.pe_tb_simple__DOT__inA) 
+                                                                    << 0x10U) 
+                                                                   | (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))) 
+                                                  << 0x20U) 
+                                                 | (QData)((IData)(
+                                                                   VL_MULS_III(32, 
+                                                                               VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inA)), 
+                                                                               VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))))) 
+                                                >> 0x20U)) 
+                                       << 1U));
+        __Vtemp_7[2U] = ((IData)(((((QData)((IData)(
+                                                    (((IData)(vlSelfRef.pe_tb_simple__DOT__inA) 
+                                                      << 0x10U) 
+                                                     | (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))) 
+                                    << 0x20U) | (QData)((IData)(
+                                                                VL_MULS_III(32, 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inA)), 
+                                                                            VL_EXTENDS_II(32,16, (IData)(vlSelfRef.pe_tb_simple__DOT__inB)))))) 
+                                  >> 0x20U)) >> 0x1fU);
+    } else {
+        __Vtemp_7[0U] = vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[0U];
+        __Vtemp_7[1U] = vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[1U];
+        __Vtemp_7[2U] = vlSelfRef.pe_tb_simple__DOT__dut__DOT__ff1__DOT__dout_i[2U];
+    }
+    bufp->chgWData(oldp+40,(__Vtemp_7),65);
+}
+
+void Vpe_tb_simple___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vpe_tb_simple___024root__trace_cleanup\n"); );
+    // Init
+    Vpe_tb_simple___024root* const __restrict vlSelf VL_ATTR_UNUSED = static_cast<Vpe_tb_simple___024root*>(voidSelf);
+    Vpe_tb_simple__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    // Body
+    vlSymsp->__Vm_activity = false;
+    vlSymsp->TOP.__Vm_traceActivity[0U] = 0U;
+    vlSymsp->TOP.__Vm_traceActivity[1U] = 0U;
+    vlSymsp->TOP.__Vm_traceActivity[2U] = 0U;
+    vlSymsp->TOP.__Vm_traceActivity[3U] = 0U;
+}

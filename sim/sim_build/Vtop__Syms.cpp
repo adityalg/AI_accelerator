@@ -1,0 +1,62 @@
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Symbol table implementation internals
+
+#include "Vtop__pch.h"
+#include "Vtop.h"
+#include "Vtop___024root.h"
+
+// FUNCTIONS
+Vtop__Syms::~Vtop__Syms()
+{
+
+    // Tear down scope hierarchy
+    __Vhier.remove(0, &__Vscope_pe);
+
+}
+
+Vtop__Syms::Vtop__Syms(VerilatedContext* contextp, const char* namep, Vtop* modelp)
+    : VerilatedSyms{contextp}
+    // Setup internal state of the Syms class
+    , __Vm_modelp{modelp}
+    // Setup module instances
+    , TOP{this, namep}
+{
+        // Check resources
+        Verilated::stackCheck(25);
+    // Configure time unit / time precision
+    _vm_contextp__->timeunit(-9);
+    _vm_contextp__->timeprecision(-12);
+    // Setup each module's pointers to their submodules
+    // Setup each module's pointer back to symbol table (for public functions)
+    TOP.__Vconfigure(true);
+    // Setup scopes
+    __Vscope_TOP.configure(this, name(), "TOP", "TOP", "<null>", 0, VerilatedScope::SCOPE_OTHER);
+    __Vscope_pe.configure(this, name(), "pe", "pe", "pe", -9, VerilatedScope::SCOPE_MODULE);
+
+    // Set up scope hierarchy
+    __Vhier.add(0, &__Vscope_pe);
+
+    // Setup export functions
+    for (int __Vfinal = 0; __Vfinal < 2; ++__Vfinal) {
+        __Vscope_TOP.varInsert(__Vfinal,"clk", &(TOP.clk), false, VLVT_UINT8,VLVD_IN|VLVF_PUB_RW,0,0);
+        __Vscope_TOP.varInsert(__Vfinal,"inA", &(TOP.inA), false, VLVT_UINT16,VLVD_IN|VLVF_PUB_RW,0,1 ,15,0);
+        __Vscope_TOP.varInsert(__Vfinal,"inB", &(TOP.inB), false, VLVT_UINT16,VLVD_IN|VLVF_PUB_RW,0,1 ,15,0);
+        __Vscope_TOP.varInsert(__Vfinal,"outA", &(TOP.outA), false, VLVT_UINT16,VLVD_OUT|VLVF_PUB_RW,0,1 ,15,0);
+        __Vscope_TOP.varInsert(__Vfinal,"outB", &(TOP.outB), false, VLVT_UINT16,VLVD_OUT|VLVF_PUB_RW,0,1 ,15,0);
+        __Vscope_TOP.varInsert(__Vfinal,"outS", &(TOP.outS), false, VLVT_UINT16,VLVD_OUT|VLVF_PUB_RW,0,1 ,15,0);
+        __Vscope_TOP.varInsert(__Vfinal,"rst_n", &(TOP.rst_n), false, VLVT_UINT8,VLVD_IN|VLVF_PUB_RW,0,0);
+        __Vscope_pe.varInsert(__Vfinal,"ACC_WIDTH", const_cast<void*>(static_cast<const void*>(&(TOP.pe__DOT__ACC_WIDTH))), true, VLVT_UINT32,VLVD_NODIR|VLVF_PUB_RW,0,1 ,31,0);
+        __Vscope_pe.varInsert(__Vfinal,"F", const_cast<void*>(static_cast<const void*>(&(TOP.pe__DOT__F))), true, VLVT_UINT32,VLVD_NODIR|VLVF_PUB_RW,0,1 ,31,0);
+        __Vscope_pe.varInsert(__Vfinal,"N", const_cast<void*>(static_cast<const void*>(&(TOP.pe__DOT__N))), true, VLVT_UINT32,VLVD_NODIR|VLVF_PUB_RW,0,1 ,31,0);
+        __Vscope_pe.varInsert(__Vfinal,"acc", &(TOP.pe__DOT__acc), false, VLVT_UINT64,VLVD_NODIR|VLVF_PUB_RW,0,1 ,47,0);
+        __Vscope_pe.varInsert(__Vfinal,"acc_shifted", &(TOP.pe__DOT__acc_shifted), false, VLVT_UINT64,VLVD_NODIR|VLVF_PUB_RW,0,1 ,47,0);
+        __Vscope_pe.varInsert(__Vfinal,"clk", &(TOP.pe__DOT__clk), false, VLVT_UINT8,VLVD_NODIR|VLVF_PUB_RW,0,0);
+        __Vscope_pe.varInsert(__Vfinal,"inA", &(TOP.pe__DOT__inA), false, VLVT_UINT16,VLVD_NODIR|VLVF_PUB_RW,0,1 ,15,0);
+        __Vscope_pe.varInsert(__Vfinal,"inB", &(TOP.pe__DOT__inB), false, VLVT_UINT16,VLVD_NODIR|VLVF_PUB_RW,0,1 ,15,0);
+        __Vscope_pe.varInsert(__Vfinal,"outA", &(TOP.pe__DOT__outA), false, VLVT_UINT16,VLVD_NODIR|VLVF_PUB_RW,0,1 ,15,0);
+        __Vscope_pe.varInsert(__Vfinal,"outB", &(TOP.pe__DOT__outB), false, VLVT_UINT16,VLVD_NODIR|VLVF_PUB_RW,0,1 ,15,0);
+        __Vscope_pe.varInsert(__Vfinal,"outS", &(TOP.pe__DOT__outS), false, VLVT_UINT16,VLVD_NODIR|VLVF_PUB_RW,0,1 ,15,0);
+        __Vscope_pe.varInsert(__Vfinal,"product", &(TOP.pe__DOT__product), false, VLVT_UINT32,VLVD_NODIR|VLVF_PUB_RW,0,1 ,31,0);
+        __Vscope_pe.varInsert(__Vfinal,"rst_n", &(TOP.pe__DOT__rst_n), false, VLVT_UINT8,VLVD_NODIR|VLVF_PUB_RW,0,0);
+    }
+}
