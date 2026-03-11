@@ -1,17 +1,18 @@
 module pe #(
-    parameter int N = 16,
+    parameter int N = 4,       // SYSTOLIC ARRAY SIZE
+    parameter int W = 16,       // WORD SIZE
     // parameter int F = 8,
     parameter int ACC_WIDTH = 40,
-    parameter int OUT_WIDTH = (2*N)
+    parameter int OUT_WIDTH = (2*W)
 ) (
     input logic clk,
     input logic rst_n,
 
-    input logic signed [N-1:0] inA,
-    input logic signed [N-1:0] inB,
+    input logic signed [W-1:0] inA,
+    input logic signed [W-1:0] inB,
 
-    output logic signed [N-1:0] outA,
-    output logic signed [N-1:0] outB,
+    output logic signed [W-1:0] outA,
+    output logic signed [W-1:0] outB,
 
     output logic signed [OUT_WIDTH-1:0] outS,
 
@@ -27,7 +28,7 @@ module pe #(
 
   // stage 1
   // IN --> FF1
-  logic signed [N-1:0] inA_reg, inB_reg;
+  logic signed [W-1:0] inA_reg, inB_reg;
   logic in_valid_r;
 
   //ff0
@@ -43,8 +44,8 @@ module pe #(
   );
 
   
-  logic signed [2*N-1:0] product;
-  logic signed [2*N-1:0] product_reg;
+  logic signed [2*W-1:0] product;
+  logic signed [2*W-1:0] product_reg;
   logic in_valid_r2;
 
   assign product = (inA_reg * inB_reg);
@@ -80,7 +81,7 @@ module pe #(
   
   // sign extending the product from ff1
   assign product_ext = 
-      {{ACC_WIDTH-2*N{product_reg[2*N-1]}}, product_reg};
+      {{ACC_WIDTH-2*W{product_reg[2*W-1]}}, product_reg};
   // MAC operation
   assign acc_next_i = acc + product_ext;
 
@@ -114,4 +115,3 @@ module pe #(
   
 
 endmodule
-

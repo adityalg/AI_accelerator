@@ -1,20 +1,20 @@
 module pe #(
-    parameter N = 16,         // Width of word
+    parameter W = 16,         // Width of word
     parameter F = 12,         // Fractional bits
     parameter ACC_WIDTH = 48  // 48 bits gives huge headroom
 ) (
     input  logic clk,
     input  logic rst_n,
 
-    input  logic signed [N-1:0] inA,
-    input  logic signed [N-1:0] inB,
+    input  logic signed [W-1:0] inA,
+    input  logic signed [W-1:0] inB,
 
-    output logic signed [N-1:0] outA,
-    output logic signed [N-1:0] outB,
-    output logic signed [N-1:0] outS  // Changed to N bits to match your saturation logic
+    output logic signed [W-1:0] outA,
+    output logic signed [W-1:0] outB,
+    output logic signed [W-1:0] outS  // Changed to W bits to match your saturation logic
 );
 
-    logic signed [2*N-1:0] product;
+    logic signed [2*W-1:0] product;
     logic signed [ACC_WIDTH-1:0] acc;
 
     always_ff @(posedge clk or negedge rst_n) begin
@@ -24,13 +24,13 @@ module pe #(
             outA    <= '0;
             outB    <= '0;
         end else begin
-            // 1. Multiply: 16-bit * 16-bit = 32-bit result
+            // 1. Multiply: W-bit * W-bit = 2*W-bit result
             // If inputs are Q4.12, product is Q8.24
             product <= inA * inB;
             
             // 2. Accumulate at FULL precision
-            // Sign-extend the 32-bit product to 48-bits automatically
-            acc <= acc + {{ACC_WIDTH-2*N{1'b0}},product}; 
+            // Sign-extend the 2*W-bit product to 48-bits automatically
+            acc <= acc + {{ACC_WIDTH-2*W{1'b0}},product}; 
 
             // 3. Pass data to neighbors (Systolic Array movement)
             outA <= inA;

@@ -2,22 +2,22 @@
 
 module pe_tb_simple;
 
-    parameter N = 16;
+    parameter W = 16;
     // parameter F = 8;
     parameter ACC_WIDTH = 40;
 
     logic clk;
     logic rst_n;
 
-    logic signed [N-1:0] inA, inB;
-    logic signed [N-1:0] outA, outB;
-    logic signed [2*N-1:0] outS;
+    logic signed [W-1:0] inA, inB;
+    logic signed [W-1:0] outA, outB;
+    logic signed [2*W-1:0] outS;
 
     logic out_valid, flush_acc, in_valid;
 
     // DUT
     pe #(
-        .N(N),
+        .W(W),
         // .F(F),
         .ACC_WIDTH(ACC_WIDTH)
     ) dut (

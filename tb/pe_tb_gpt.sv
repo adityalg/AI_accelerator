@@ -2,15 +2,15 @@
 
 module pe_tb_gpt;
 
-    parameter N         = 16;
+    parameter W         = 16;
     parameter ACC_WIDTH = 40;
-    parameter OUT_WIDTH = 2*N;
+    parameter OUT_WIDTH = 2*W;
 
     logic clk;
     logic rst_n;
 
-    logic signed [N-1:0] inA, inB;
-    logic signed [N-1:0] outA, outB;
+    logic signed [W-1:0] inA, inB;
+    logic signed [W-1:0] outA, outB;
     logic signed [OUT_WIDTH-1:0] outS;
 
     logic out_valid, flush_acc, in_valid;
@@ -19,7 +19,7 @@ module pe_tb_gpt;
     // DUT
     //-----------------------------------------
     pe #(
-        .N(N),
+        .W(W),
         .ACC_WIDTH(ACC_WIDTH)
     ) dut (
         .clk(clk),
@@ -45,7 +45,7 @@ module pe_tb_gpt;
     //-----------------------------------------
     logic signed [ACC_WIDTH-1:0] acc_ref;
     logic signed [ACC_WIDTH-1:0] product_ext;
-    logic signed [2*N-1:0] product_tmp;
+    logic signed [2*W-1:0] product_tmp;
 
     localparam signed [ACC_WIDTH-1:0] OUT_MAX =
         {{(ACC_WIDTH-OUT_WIDTH+1){1'b0}}, {(OUT_WIDTH-1){1'b1}}};
@@ -56,8 +56,8 @@ module pe_tb_gpt;
     //-----------------------------------------
     // Apply transaction
     //-----------------------------------------
-    task apply(input logic signed [N-1:0] A,
-               input logic signed [N-1:0] B);
+    task apply(input logic signed [W-1:0] A,
+               input logic signed [W-1:0] B);
     begin
         @(posedge clk);
 
@@ -68,7 +68,7 @@ module pe_tb_gpt;
         product_tmp = A * B;
 
         product_ext =
-            {{ACC_WIDTH-2*N{product_tmp[2*N-1]}}, product_tmp};
+            {{ACC_WIDTH-2*W{product_tmp[2*W-1]}}, product_tmp};
 
         acc_ref = acc_ref + product_ext;
 

@@ -2,19 +2,19 @@
 
 module tb_pe;
 
-    parameter N = 16;
+    parameter W = 16;
     parameter F = 8;
     parameter ACC_WIDTH = 48;
 
     logic clk;
     logic rst_n;
 
-    logic signed [N-1:0] inA, inB;
-    logic signed [N-1:0] outA, outB, outS;
+    logic signed [W-1:0] inA, inB;
+    logic signed [W-1:0] outA, outB, outS;
 
     // DUT
     pe #(
-        .N(N),
+        .W(W),
         .F(F),
         .ACC_WIDTH(ACC_WIDTH)
     ) dut (
@@ -35,10 +35,10 @@ module tb_pe;
     integer log_file;
 
     // Golden model variables
-    logic signed [2*N-1:0] product_ref;
+    logic signed [2*W-1:0] product_ref;
     logic signed [ACC_WIDTH-1:0] acc_ref;
     logic signed [ACC_WIDTH-1:0] acc_shifted_ref;
-    logic signed [N-1:0] expected_out;
+    logic signed [W-1:0] expected_out;
 
     real realA, realB, realAcc;
 
@@ -88,8 +88,8 @@ module tb_pe;
     //--------------------------------------------
     // GOLDEN MODEL
     //--------------------------------------------
-    task golden_model(input logic signed [15:0] A,
-                      input logic signed [15:0] B);
+    task golden_model(input logic signed [W-1:0] A,
+                      input logic signed [W-1:0] B);
 
         product_ref = A * B;
         acc_ref = acc_ref + product_ref;
@@ -123,7 +123,7 @@ module tb_pe;
         //------------------------------------
         // Directed Edge Cases
         //------------------------------------
-        logic signed [15:0] test_vals[6] = 
+        logic signed [W-1:0] test_vals[6] = 
             '{16'sh0000, 16'sh7FFF, 16'sh8000,
               16'sh4000, -16'sh4000, 16'sh0100};
 
