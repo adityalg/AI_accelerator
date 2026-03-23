@@ -19,7 +19,7 @@ buffer_test:
 	./obj_dir/Vbuffer_tb
 
 buffer_test_init:
-	@verilator -Wall --cc --trace --timing ./tb/buffer_tb_init.sv ./rtl/buffer.sv --top-module buffer_tb_init --exe ./verilator/buffer_test_init.cpp 2>&1 > /dev/null
+	@verilator -Wall --cc --trace --timing  ./tb/buffer_tb_init.sv ./rtl/buffer.sv  --top-module buffer_tb_init --exe ./verilator/buffer_test_init.cpp 2>&1 > /dev/null
 	@make -j -C obj_dir -f Vbuffer_tb_init.mk Vbuffer_tb_init 2>&1 > /dev/null
 	./obj_dir/Vbuffer_tb_init
 
@@ -27,3 +27,8 @@ fifo_test:
 	@verilator -Wall --cc --trace --timing ./tb/fifo_tb.sv ./rtl/fifo.sv --top-module fifo_tb --exe ./verilator/fifo_tb.cpp 2>&1 > /dev/null
 	@make -j -C obj_dir -f Vfifo_tb.mk Vfifo_tb 2>&1 > /dev/null
 	./obj_dir/Vfifo_tb
+
+fifo_controller_test:
+	@verilator -Wall --cc --trace --timing -I ./rtl/include/global.svh ./tb/fifo_controller_tb.sv ./rtl/fifo_controller.sv ./rtl/fifo.sv ./rtl/buffer.sv --top-module fifo_controller_tb --exe ./verilator/fifo_controller_tb.cpp 2>&1 > /dev/null
+	@make -j -C obj_dir -f Vfifo_controller_tb.mk Vfifo_controller_tb 2>&1 > /dev/null
+	./obj_dir/Vfifo_controller_tb

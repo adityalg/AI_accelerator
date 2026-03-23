@@ -1,5 +1,7 @@
 `timescale 1ns / 1ps
 /* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off PINCONNECTEMPTY */
+
 module buffer_tb_init;
 
     // Parameters
@@ -11,11 +13,13 @@ module buffer_tb_init;
     // Signals
     logic clk;
     logic rst_n;
-    logic [WIDTH-1:0] addr;
+    logic [WIDTH-1:0] r_addr;
     logic [WIDTH-1:0] din;
     logic [WIDTH-1:0] dout;
-    logic rw;
-    logic valid_out;
+    logic ren;
+    logic r_valid_out;
+    logic wen;
+    logic [WIDTH-1:0] w_addr;
 
     // Instantiate the buffer
     buffer #(
@@ -26,11 +30,13 @@ module buffer_tb_init;
     ) dut (
         .clk(clk),
         .rst_n(rst_n),
-        .addr(addr[$clog2(SIZE)-1:0]),
-        .din(din),
+        .r_addr(r_addr[$clog2(SIZE)-1:0]),
+        .ren(ren),
         .dout(dout),
-        .rw(rw),
-        .valid_out(valid_out)
+        .r_valid_out(r_valid_out),
+        .din(din),
+        .wen(wen),
+        .w_addr(w_addr[$clog2(SIZE)-1:0])
     );
 
     // Clock generation
@@ -41,9 +47,9 @@ module buffer_tb_init;
         // Initialize signals
         clk = 0;
         rst_n = 0;
-        addr = 0;
+        r_addr = 0;
         din = 0;
-        rw = 0;
+        ren = 0;
 
         // Reset
         #10 rst_n = 1;
@@ -51,45 +57,71 @@ module buffer_tb_init;
         // Wait a bit
         #10;
 
+        #10;
+        $display("Custom testbench start");
+        @(posedge clk) begin
+            $display("dout = %h and r_valid_out = %b", dout, r_valid_out);
+            ren = 1;
+            r_addr = '0;
+        end
+        @(posedge clk) begin
+            $display("dout = %h and r_valid_out = %b", dout, r_valid_out);
+            ren = 1;
+            r_addr = 1;
+        end
+        @(posedge clk) begin
+            $display("dout = %h and r_valid_out = %b", dout, r_valid_out);
+            ren = 1;
+            r_addr = 2;
+        end
+        @(posedge clk) begin
+            $display("dout = %h and r_valid_out = %b", dout, r_valid_out);
+            ren = 1;
+            r_addr = 3;
+        end
+        #10;
+
         // Test read operations from initialized memory
         $display("Testing read operations from initialized memory...");
-        rw = 1;  // Read mode
+        ren = 1;  // Read mode
         for (int i = 0; i < 10; i++) begin
-            addr = i;
+            r_addr = i;
             #10;
-            if (valid_out) begin
-                $display("Read addr %0d: PASS, dout = %h, valid_out = %b", i, dout, valid_out);
+            if (r_valid_out) begin
+                $display("Read r_addr %0d: PASS, dout = %h, r_valid_out = %b", i, dout, r_valid_out);
             end else begin
-                $display("Read addr %0d: FAIL, valid_out should be 1, got %b", i, valid_out);
+                $display("Read r_addr %0d: FAIL, r_valid_out should be 1, got %b", i, r_valid_out);
             end
         end
 
-        // Test write operation and check valid_out
+        // Test write operation and check r_valid_out
         $display("Testing write operation...");
-        rw = 0;  // Write mode
-        addr = 0;
+        wen = 1;  // Write mode
+        w_addr = 0;
         din = 32'hFFFFFFFF;
         #10;
-        if (!valid_out) begin
-            $display("Write addr 0: PASS, valid_out = %b", valid_out);
+        if (!r_valid_out) begin
+            $display("Write addr 0: PASS, r_valid_out = %b", r_valid_out);
         end else begin
-            $display("Write addr 0: FAIL, valid_out should be 0, got %b", valid_out);
+            $display("Write addr 0: FAIL, r_valid_out should be 0, got %b", r_valid_out);
         end
 
         // Read back the written value
-        rw = 1;  // Read mode
-        addr = 0;
+        ren = 1;  // Read mode
+        r_addr = 0;
         #10;
-        if (valid_out && dout == 32'hFFFFFFFF) begin
-            $display("Read back addr 0: PASS, dout = %h, valid_out = %b", dout, valid_out);
+        if (r_valid_out && dout == 32'hFFFFFFFF) begin
+            $display("Read back r_addr 0: PASS, dout = %h, r_valid_out = %b", dout, r_valid_out);
         end else begin
-            $display("Read back addr 0: FAIL, expected %h, got %h, valid_out = %b", 32'hFFFFFFFF, dout, valid_out);
+            $display("Read back r_addr 0: FAIL, expected %h, got %h, r_valid_out = %b", 32'hFFFFFFFF, dout, r_valid_out);
         end
 
         // Finish simulation
         $display("Initialized buffer testbench completed.");
+        
         $finish;
     end
 
 endmodule
 /* verilator lint_on UNUSEDSIGNAL */
+/* verilator lint_on PINCONNECTEMPTY */

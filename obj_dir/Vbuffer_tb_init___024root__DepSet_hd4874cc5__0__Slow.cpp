@@ -79,11 +79,13 @@ VL_ATTR_COLD void Vbuffer_tb_init___024root___ctor_var_reset(Vbuffer_tb_init___0
     // Body
     vlSelf->buffer_tb_init__DOT__clk = VL_RAND_RESET_I(1);
     vlSelf->buffer_tb_init__DOT__rst_n = VL_RAND_RESET_I(1);
-    vlSelf->buffer_tb_init__DOT__addr = VL_RAND_RESET_I(32);
+    vlSelf->buffer_tb_init__DOT__r_addr = VL_RAND_RESET_I(32);
     vlSelf->buffer_tb_init__DOT__din = VL_RAND_RESET_I(32);
     vlSelf->buffer_tb_init__DOT__dout = VL_RAND_RESET_I(32);
-    vlSelf->buffer_tb_init__DOT__rw = VL_RAND_RESET_I(1);
-    vlSelf->buffer_tb_init__DOT__valid_out = VL_RAND_RESET_I(1);
+    vlSelf->buffer_tb_init__DOT__ren = VL_RAND_RESET_I(1);
+    vlSelf->buffer_tb_init__DOT__r_valid_out = VL_RAND_RESET_I(1);
+    vlSelf->buffer_tb_init__DOT__wen = VL_RAND_RESET_I(1);
+    vlSelf->buffer_tb_init__DOT__w_addr = VL_RAND_RESET_I(32);
     vlSelf->buffer_tb_init__DOT__unnamedblk1__DOT__i = 0;
     for (int __Vi0 = 0; __Vi0 < 1024; ++__Vi0) {
         vlSelf->buffer_tb_init__DOT__dut__DOT__mem[__Vi0] = VL_RAND_RESET_I(32);

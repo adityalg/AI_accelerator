@@ -27,15 +27,18 @@ void Vbuffer_tb_init___024root__trace_chg_0_sub_0(Vbuffer_tb_init___024root* vlS
                       | vlSelfRef.__Vm_traceActivity
                       [2U])))) {
         bufp->chgBit(oldp+0,(vlSelfRef.buffer_tb_init__DOT__rst_n));
-        bufp->chgIData(oldp+1,(vlSelfRef.buffer_tb_init__DOT__addr),32);
+        bufp->chgIData(oldp+1,(vlSelfRef.buffer_tb_init__DOT__r_addr),32);
         bufp->chgIData(oldp+2,(vlSelfRef.buffer_tb_init__DOT__din),32);
-        bufp->chgBit(oldp+3,(vlSelfRef.buffer_tb_init__DOT__rw));
-        bufp->chgSData(oldp+4,((0x3ffU & vlSelfRef.buffer_tb_init__DOT__addr)),10);
-        bufp->chgIData(oldp+5,(vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i),32);
+        bufp->chgBit(oldp+3,(vlSelfRef.buffer_tb_init__DOT__ren));
+        bufp->chgBit(oldp+4,(vlSelfRef.buffer_tb_init__DOT__wen));
+        bufp->chgIData(oldp+5,(vlSelfRef.buffer_tb_init__DOT__w_addr),32);
+        bufp->chgSData(oldp+6,((0x3ffU & vlSelfRef.buffer_tb_init__DOT__r_addr)),10);
+        bufp->chgSData(oldp+7,((0x3ffU & vlSelfRef.buffer_tb_init__DOT__w_addr)),10);
+        bufp->chgIData(oldp+8,(vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i),32);
     }
-    bufp->chgBit(oldp+6,(vlSelfRef.buffer_tb_init__DOT__clk));
-    bufp->chgIData(oldp+7,(vlSelfRef.buffer_tb_init__DOT__dout),32);
-    bufp->chgBit(oldp+8,(vlSelfRef.buffer_tb_init__DOT__valid_out));
+    bufp->chgBit(oldp+9,(vlSelfRef.buffer_tb_init__DOT__clk));
+    bufp->chgIData(oldp+10,(vlSelfRef.buffer_tb_init__DOT__dout),32);
+    bufp->chgBit(oldp+11,(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
 }
 
 void Vbuffer_tb_init___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {

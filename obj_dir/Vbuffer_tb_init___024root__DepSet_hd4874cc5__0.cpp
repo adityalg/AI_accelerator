@@ -27,193 +27,246 @@ VL_INLINE_OPT VlCoroutine Vbuffer_tb_init___024root___eval_initial__TOP__Vtiming
     // Body
     vlSelfRef.buffer_tb_init__DOT__clk = 0U;
     vlSelfRef.buffer_tb_init__DOT__rst_n = 0U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 0U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 0U;
     vlSelfRef.buffer_tb_init__DOT__din = 0U;
-    vlSelfRef.buffer_tb_init__DOT__rw = 0U;
+    vlSelfRef.buffer_tb_init__DOT__ren = 0U;
     co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
                                          nullptr, "tb/buffer_tb_init.sv", 
-                                         49);
+                                         55);
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
     vlSelfRef.buffer_tb_init__DOT__rst_n = 1U;
     co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
                                          nullptr, "tb/buffer_tb_init.sv", 
-                                         52);
+                                         58);
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    VL_WRITEF_NX("Testing read operations from initialized memory...\n",0);
-    vlSelfRef.buffer_tb_init__DOT__rw = 1U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 0U;
     co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
                                          nullptr, "tb/buffer_tb_init.sv", 
-                                         59);
+                                         60);
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Read addr 0: PASS, dout = %x, valid_out = %b\n",0,
-                     32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
-    } else {
-        VL_WRITEF_NX("Read addr 0: FAIL, valid_out should be 1, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 1U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 1U;
-    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
-                                         nullptr, "tb/buffer_tb_init.sv", 
-                                         59);
+    VL_WRITEF_NX("Custom testbench start\n",0);
+    co_await vlSelfRef.__VtrigSched_heeb1fef1__0.trigger(0U, 
+                                                         nullptr, 
+                                                         "@(posedge buffer_tb_init.clk)", 
+                                                         "tb/buffer_tb_init.sv", 
+                                                         62);
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Read addr 1: PASS, dout = %x, valid_out = %b\n",0,
-                     32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
-    } else {
-        VL_WRITEF_NX("Read addr 1: FAIL, valid_out should be 1, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 2U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 2U;
-    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
-                                         nullptr, "tb/buffer_tb_init.sv", 
-                                         59);
+    VL_WRITEF_NX("dout = %x and r_valid_out = %b\n",0,
+                 32,vlSelfRef.buffer_tb_init__DOT__dout,
+                 1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    vlSelfRef.buffer_tb_init__DOT__ren = 1U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 0U;
+    co_await vlSelfRef.__VtrigSched_heeb1fef1__0.trigger(0U, 
+                                                         nullptr, 
+                                                         "@(posedge buffer_tb_init.clk)", 
+                                                         "tb/buffer_tb_init.sv", 
+                                                         67);
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Read addr 2: PASS, dout = %x, valid_out = %b\n",0,
-                     32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
-    } else {
-        VL_WRITEF_NX("Read addr 2: FAIL, valid_out should be 1, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 3U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 3U;
-    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
-                                         nullptr, "tb/buffer_tb_init.sv", 
-                                         59);
+    VL_WRITEF_NX("dout = %x and r_valid_out = %b\n",0,
+                 32,vlSelfRef.buffer_tb_init__DOT__dout,
+                 1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    vlSelfRef.buffer_tb_init__DOT__ren = 1U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 1U;
+    co_await vlSelfRef.__VtrigSched_heeb1fef1__0.trigger(0U, 
+                                                         nullptr, 
+                                                         "@(posedge buffer_tb_init.clk)", 
+                                                         "tb/buffer_tb_init.sv", 
+                                                         72);
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Read addr 3: PASS, dout = %x, valid_out = %b\n",0,
-                     32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
-    } else {
-        VL_WRITEF_NX("Read addr 3: FAIL, valid_out should be 1, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 4U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 4U;
-    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
-                                         nullptr, "tb/buffer_tb_init.sv", 
-                                         59);
+    VL_WRITEF_NX("dout = %x and r_valid_out = %b\n",0,
+                 32,vlSelfRef.buffer_tb_init__DOT__dout,
+                 1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    vlSelfRef.buffer_tb_init__DOT__ren = 1U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 2U;
+    co_await vlSelfRef.__VtrigSched_heeb1fef1__0.trigger(0U, 
+                                                         nullptr, 
+                                                         "@(posedge buffer_tb_init.clk)", 
+                                                         "tb/buffer_tb_init.sv", 
+                                                         77);
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Read addr 4: PASS, dout = %x, valid_out = %b\n",0,
-                     32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
-    } else {
-        VL_WRITEF_NX("Read addr 4: FAIL, valid_out should be 1, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 5U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 5U;
-    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
-                                         nullptr, "tb/buffer_tb_init.sv", 
-                                         59);
-    vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Read addr 5: PASS, dout = %x, valid_out = %b\n",0,
-                     32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
-    } else {
-        VL_WRITEF_NX("Read addr 5: FAIL, valid_out should be 1, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 6U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 6U;
-    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
-                                         nullptr, "tb/buffer_tb_init.sv", 
-                                         59);
-    vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Read addr 6: PASS, dout = %x, valid_out = %b\n",0,
-                     32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
-    } else {
-        VL_WRITEF_NX("Read addr 6: FAIL, valid_out should be 1, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 7U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 7U;
-    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
-                                         nullptr, "tb/buffer_tb_init.sv", 
-                                         59);
-    vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Read addr 7: PASS, dout = %x, valid_out = %b\n",0,
-                     32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
-    } else {
-        VL_WRITEF_NX("Read addr 7: FAIL, valid_out should be 1, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 8U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 8U;
-    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
-                                         nullptr, "tb/buffer_tb_init.sv", 
-                                         59);
-    vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Read addr 8: PASS, dout = %x, valid_out = %b\n",0,
-                     32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
-    } else {
-        VL_WRITEF_NX("Read addr 8: FAIL, valid_out should be 1, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 9U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 9U;
-    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
-                                         nullptr, "tb/buffer_tb_init.sv", 
-                                         59);
-    vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Read addr 9: PASS, dout = %x, valid_out = %b\n",0,
-                     32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
-    } else {
-        VL_WRITEF_NX("Read addr 9: FAIL, valid_out should be 1, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 0xaU;
-    VL_WRITEF_NX("Testing write operation...\n",0);
-    vlSelfRef.buffer_tb_init__DOT__rw = 0U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 0U;
-    vlSelfRef.buffer_tb_init__DOT__din = 0xffffffffU;
-    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
-                                         nullptr, "tb/buffer_tb_init.sv", 
-                                         72);
-    vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (vlSelfRef.buffer_tb_init__DOT__valid_out) {
-        VL_WRITEF_NX("Write addr 0: FAIL, valid_out should be 0, got %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    } else {
-        VL_WRITEF_NX("Write addr 0: PASS, valid_out = %b\n",0,
-                     1,vlSelfRef.buffer_tb_init__DOT__valid_out);
-    }
-    vlSelfRef.buffer_tb_init__DOT__rw = 1U;
-    vlSelfRef.buffer_tb_init__DOT__addr = 0U;
+    VL_WRITEF_NX("dout = %x and r_valid_out = %b\n",0,
+                 32,vlSelfRef.buffer_tb_init__DOT__dout,
+                 1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    vlSelfRef.buffer_tb_init__DOT__ren = 1U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 3U;
     co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
                                          nullptr, "tb/buffer_tb_init.sv", 
                                          82);
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if (((IData)(vlSelfRef.buffer_tb_init__DOT__valid_out) 
-         & (0xffffffffU == vlSelfRef.buffer_tb_init__DOT__dout))) {
-        VL_WRITEF_NX("Read back addr 0: PASS, dout = %x, valid_out = %b\n",0,
+    VL_WRITEF_NX("Testing read operations from initialized memory...\n",0);
+    vlSelfRef.buffer_tb_init__DOT__ren = 1U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 0U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         89);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Read r_addr 0: PASS, dout = %x, r_valid_out = %b\n",0,
                      32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
     } else {
-        VL_WRITEF_NX("Read back addr 0: FAIL, expected ffffffff, got %x, valid_out = %b\n",0,
+        VL_WRITEF_NX("Read r_addr 0: FAIL, r_valid_out should be 1, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 1U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 1U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         89);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Read r_addr 1: PASS, dout = %x, r_valid_out = %b\n",0,
                      32,vlSelfRef.buffer_tb_init__DOT__dout,
-                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__valid_out));
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    } else {
+        VL_WRITEF_NX("Read r_addr 1: FAIL, r_valid_out should be 1, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 2U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 2U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         89);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Read r_addr 2: PASS, dout = %x, r_valid_out = %b\n",0,
+                     32,vlSelfRef.buffer_tb_init__DOT__dout,
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    } else {
+        VL_WRITEF_NX("Read r_addr 2: FAIL, r_valid_out should be 1, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 3U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 3U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         89);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Read r_addr 3: PASS, dout = %x, r_valid_out = %b\n",0,
+                     32,vlSelfRef.buffer_tb_init__DOT__dout,
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    } else {
+        VL_WRITEF_NX("Read r_addr 3: FAIL, r_valid_out should be 1, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 4U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 4U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         89);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Read r_addr 4: PASS, dout = %x, r_valid_out = %b\n",0,
+                     32,vlSelfRef.buffer_tb_init__DOT__dout,
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    } else {
+        VL_WRITEF_NX("Read r_addr 4: FAIL, r_valid_out should be 1, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 5U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 5U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         89);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Read r_addr 5: PASS, dout = %x, r_valid_out = %b\n",0,
+                     32,vlSelfRef.buffer_tb_init__DOT__dout,
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    } else {
+        VL_WRITEF_NX("Read r_addr 5: FAIL, r_valid_out should be 1, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 6U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 6U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         89);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Read r_addr 6: PASS, dout = %x, r_valid_out = %b\n",0,
+                     32,vlSelfRef.buffer_tb_init__DOT__dout,
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    } else {
+        VL_WRITEF_NX("Read r_addr 6: FAIL, r_valid_out should be 1, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 7U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 7U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         89);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Read r_addr 7: PASS, dout = %x, r_valid_out = %b\n",0,
+                     32,vlSelfRef.buffer_tb_init__DOT__dout,
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    } else {
+        VL_WRITEF_NX("Read r_addr 7: FAIL, r_valid_out should be 1, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 8U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 8U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         89);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Read r_addr 8: PASS, dout = %x, r_valid_out = %b\n",0,
+                     32,vlSelfRef.buffer_tb_init__DOT__dout,
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    } else {
+        VL_WRITEF_NX("Read r_addr 8: FAIL, r_valid_out should be 1, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 9U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 9U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         89);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Read r_addr 9: PASS, dout = %x, r_valid_out = %b\n",0,
+                     32,vlSelfRef.buffer_tb_init__DOT__dout,
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    } else {
+        VL_WRITEF_NX("Read r_addr 9: FAIL, r_valid_out should be 1, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__unnamedblk1__DOT__i = 0xaU;
+    VL_WRITEF_NX("Testing write operation...\n",0);
+    vlSelfRef.buffer_tb_init__DOT__wen = 1U;
+    vlSelfRef.buffer_tb_init__DOT__w_addr = 0U;
+    vlSelfRef.buffer_tb_init__DOT__din = 0xffffffffU;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         102);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (vlSelfRef.buffer_tb_init__DOT__r_valid_out) {
+        VL_WRITEF_NX("Write addr 0: FAIL, r_valid_out should be 0, got %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    } else {
+        VL_WRITEF_NX("Write addr 0: PASS, r_valid_out = %b\n",0,
+                     1,vlSelfRef.buffer_tb_init__DOT__r_valid_out);
+    }
+    vlSelfRef.buffer_tb_init__DOT__ren = 1U;
+    vlSelfRef.buffer_tb_init__DOT__r_addr = 0U;
+    co_await vlSelfRef.__VdlySched.delay(0x2710ULL, 
+                                         nullptr, "tb/buffer_tb_init.sv", 
+                                         112);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    if (((IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out) 
+         & (0xffffffffU == vlSelfRef.buffer_tb_init__DOT__dout))) {
+        VL_WRITEF_NX("Read back r_addr 0: PASS, dout = %x, r_valid_out = %b\n",0,
+                     32,vlSelfRef.buffer_tb_init__DOT__dout,
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
+    } else {
+        VL_WRITEF_NX("Read back r_addr 0: FAIL, expected ffffffff, got %x, r_valid_out = %b\n",0,
+                     32,vlSelfRef.buffer_tb_init__DOT__dout,
+                     1,(IData)(vlSelfRef.buffer_tb_init__DOT__r_valid_out));
     }
     VL_WRITEF_NX("Initialized buffer testbench completed.\n",0);
-    VL_FINISH_MT("tb/buffer_tb_init.sv", 91, "");
+    VL_FINISH_MT("tb/buffer_tb_init.sv", 122, "");
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
 }
 
@@ -226,7 +279,7 @@ VL_INLINE_OPT VlCoroutine Vbuffer_tb_init___024root___eval_initial__TOP__Vtiming
         co_await vlSelfRef.__VdlySched.delay(0x1388ULL, 
                                              nullptr, 
                                              "tb/buffer_tb_init.sv", 
-                                             37);
+                                             43);
         vlSelfRef.buffer_tb_init__DOT__clk = (1U & 
                                               (~ (IData)(vlSelfRef.buffer_tb_init__DOT__clk)));
     }
@@ -264,22 +317,22 @@ VL_INLINE_OPT void Vbuffer_tb_init___024root___nba_sequent__TOP__0(Vbuffer_tb_in
     // Body
     __VdlySet__buffer_tb_init__DOT__dut__DOT__mem__v0 = 0U;
     if (vlSelfRef.buffer_tb_init__DOT__rst_n) {
-        if ((1U & (~ (IData)(vlSelfRef.buffer_tb_init__DOT__rw)))) {
+        if (vlSelfRef.buffer_tb_init__DOT__wen) {
             __VdlyVal__buffer_tb_init__DOT__dut__DOT__mem__v0 
                 = vlSelfRef.buffer_tb_init__DOT__din;
             __VdlyDim0__buffer_tb_init__DOT__dut__DOT__mem__v0 
-                = (0x3ffU & vlSelfRef.buffer_tb_init__DOT__addr);
+                = (0x3ffU & vlSelfRef.buffer_tb_init__DOT__w_addr);
             __VdlySet__buffer_tb_init__DOT__dut__DOT__mem__v0 = 1U;
         }
-        if (vlSelfRef.buffer_tb_init__DOT__rw) {
+        if (vlSelfRef.buffer_tb_init__DOT__ren) {
+            vlSelfRef.buffer_tb_init__DOT__r_valid_out = 1U;
             vlSelfRef.buffer_tb_init__DOT__dout = vlSelfRef.buffer_tb_init__DOT__dut__DOT__mem
-                [(0x3ffU & vlSelfRef.buffer_tb_init__DOT__addr)];
+                [(0x3ffU & vlSelfRef.buffer_tb_init__DOT__r_addr)];
         }
     } else {
+        vlSelfRef.buffer_tb_init__DOT__r_valid_out = 0U;
         vlSelfRef.buffer_tb_init__DOT__dout = 0U;
     }
-    vlSelfRef.buffer_tb_init__DOT__valid_out = ((IData)(vlSelfRef.buffer_tb_init__DOT__rst_n) 
-                                                && (IData)(vlSelfRef.buffer_tb_init__DOT__rw));
     if (__VdlySet__buffer_tb_init__DOT__dut__DOT__mem__v0) {
         vlSelfRef.buffer_tb_init__DOT__dut__DOT__mem[__VdlyDim0__buffer_tb_init__DOT__dut__DOT__mem__v0] 
             = __VdlyVal__buffer_tb_init__DOT__dut__DOT__mem__v0;
@@ -291,8 +344,23 @@ void Vbuffer_tb_init___024root___timing_resume(Vbuffer_tb_init___024root* vlSelf
     Vbuffer_tb_init__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
+    if ((1ULL & vlSelfRef.__VactTriggered.word(0U))) {
+        vlSelfRef.__VtrigSched_heeb1fef1__0.resume(
+                                                   "@(posedge buffer_tb_init.clk)");
+    }
     if ((2ULL & vlSelfRef.__VactTriggered.word(0U))) {
         vlSelfRef.__VdlySched.resume();
+    }
+}
+
+void Vbuffer_tb_init___024root___timing_commit(Vbuffer_tb_init___024root* vlSelf) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vbuffer_tb_init___024root___timing_commit\n"); );
+    Vbuffer_tb_init__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Body
+    if ((! (1ULL & vlSelfRef.__VactTriggered.word(0U)))) {
+        vlSelfRef.__VtrigSched_heeb1fef1__0.commit(
+                                                   "@(posedge buffer_tb_init.clk)");
     }
 }
 
@@ -307,6 +375,7 @@ bool Vbuffer_tb_init___024root___eval_phase__act(Vbuffer_tb_init___024root* vlSe
     CData/*0:0*/ __VactExecute;
     // Body
     Vbuffer_tb_init___024root___eval_triggers__act(vlSelf);
+    Vbuffer_tb_init___024root___timing_commit(vlSelf);
     __VactExecute = vlSelfRef.__VactTriggered.any();
     if (__VactExecute) {
         __VpreTriggered.andNot(vlSelfRef.__VactTriggered, vlSelfRef.__VnbaTriggered);
@@ -354,7 +423,7 @@ void Vbuffer_tb_init___024root___eval(Vbuffer_tb_init___024root* vlSelf) {
 #ifdef VL_DEBUG
             Vbuffer_tb_init___024root___dump_triggers__nba(vlSelf);
 #endif
-            VL_FATAL_MT("tb/buffer_tb_init.sv", 3, "", "NBA region did not converge.");
+            VL_FATAL_MT("tb/buffer_tb_init.sv", 5, "", "NBA region did not converge.");
         }
         __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
         __VnbaContinue = 0U;
@@ -365,7 +434,7 @@ void Vbuffer_tb_init___024root___eval(Vbuffer_tb_init___024root* vlSelf) {
 #ifdef VL_DEBUG
                 Vbuffer_tb_init___024root___dump_triggers__act(vlSelf);
 #endif
-                VL_FATAL_MT("tb/buffer_tb_init.sv", 3, "", "Active region did not converge.");
+                VL_FATAL_MT("tb/buffer_tb_init.sv", 5, "", "Active region did not converge.");
             }
             vlSelfRef.__VactIterCount = ((IData)(1U) 
                                          + vlSelfRef.__VactIterCount);

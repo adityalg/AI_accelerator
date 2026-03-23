@@ -1,5 +1,9 @@
+`ifndef GLOBAL_SVH
+`include "global.svh"
+`endif
+
 module fifo #(
-    parameter int W = 16,       // WORD SIZE
+    // parameter int W = 16,       // WORD SIZE
     parameter int DEPTH = 4
 ) (
     input logic clk,
@@ -25,6 +29,7 @@ module fifo #(
         end
         head <= '0;
         tail <= '0;
+        data_out <= '0;
     end else begin
         if(w_en & ~full)begin
             mem[tail[$clog2(DEPTH)-1:0]] <= data_in;
