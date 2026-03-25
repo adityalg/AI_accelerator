@@ -31,6 +31,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vfifo_controller_tb___024root final : public 
         CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__col_ctr;
         CData/*3:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__en_sig;
         CData/*3:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__en_sig_comb;
+        CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__inter_ctr;
         CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__state;
         CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__next_state;
         CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__en_ctr;
@@ -41,17 +42,17 @@ class alignas(VL_CACHE_LINE_BYTES) Vfifo_controller_tb___024root final : public 
         CData/*0:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__2__KET____DOT__fifo_j__full;
         CData/*0:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__3__KET____DOT__fifo_j__empty;
         CData/*0:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__3__KET____DOT__fifo_j__full;
-        CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__head;
-        CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__tail;
+        CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__head;
+        CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__tail;
         CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__count;
-        CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__head;
-        CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__tail;
+        CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__head;
+        CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__tail;
         CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__count;
-        CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__head;
-        CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__tail;
+        CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__head;
+        CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__tail;
         CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__count;
-        CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__head;
-        CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__tail;
+        CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__head;
+        CData/*1:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__tail;
         CData/*2:0*/ fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__count;
         CData/*0:0*/ __VstlFirstIteration;
         CData/*0:0*/ __Vtrigprevexpr___TOP__fifo_controller_tb__DOT__clk__0;
@@ -80,9 +81,9 @@ class alignas(VL_CACHE_LINE_BYTES) Vfifo_controller_tb___024root final : public 
         VlUnpacked<IData/*31:0*/, 1024> fifo_controller_tb__DOT__buf_inst__DOT__mem;
         VlUnpacked<SData/*15:0*/, 4> fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_din;
         VlUnpacked<SData/*15:0*/, 4> fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_dout;
-        VlUnpacked<SData/*15:0*/, 4> fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__mem;
     };
     struct {
+        VlUnpacked<SData/*15:0*/, 4> fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__mem;
         VlUnpacked<SData/*15:0*/, 4> fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__mem;
         VlUnpacked<SData/*15:0*/, 4> fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__mem;
         VlUnpacked<SData/*15:0*/, 4> fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__mem;

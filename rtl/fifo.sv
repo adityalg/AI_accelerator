@@ -19,7 +19,7 @@ module fifo #(
 );
 
   logic [W-1:0] mem [0:DEPTH-1] ;
-  logic [$clog2(DEPTH):0] head, tail;
+  logic [$clog2(DEPTH)-1:0] head, tail;
   logic [$clog2(DEPTH):0] count;
 
   always_ff @( posedge clk ) begin 
@@ -30,21 +30,28 @@ module fifo #(
         head <= '0;
         tail <= '0;
         data_out <= '0;
+        count <= '0;
     end else begin
+        case ({w_en & ~full, r_en & ~empty})
+            2'b10: count <= count + 1; // write only
+            2'b01: count <= count - 1; // read only
+            2'b11: count <= count;     // both → no change
+            default: count <= count;
+        endcase
         if(w_en & ~full)begin
             mem[tail[$clog2(DEPTH)-1:0]] <= data_in;
-            tail <=  (tail + 1) % ($clog2(DEPTH) + 1)'(DEPTH);
-            count <= count + 1;
+            tail <= (tail == $bits(tail)'(DEPTH-1)) ? 0 : tail + 1;
+            
         end
         if(r_en & ~empty) begin
             data_out <= mem[head[$clog2(DEPTH)-1:0]];
-            head <=  (head + 1) % ($clog2(DEPTH) + 1)'(DEPTH);
-            count <= count - 1;
+            head <= (head == $bits(head)'(DEPTH-1)) ? 0 : head + 1;
+            
         end
     end
   end
-
+  
   assign full = count == ($clog2(DEPTH + 1)'(DEPTH));
-  assign empty = count == 0;
+  assign empty = head == tail;
     
 endmodule

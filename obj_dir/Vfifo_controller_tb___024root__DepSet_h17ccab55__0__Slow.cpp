@@ -91,7 +91,7 @@ VL_ATTR_COLD void Vfifo_controller_tb___024root___eval_stl(Vfifo_controller_tb__
     }
 }
 
-extern const VlUnpacked<CData/*1:0*/, 512> Vfifo_controller_tb__ConstPool__TABLE_hb74ba7a4_0;
+extern const VlUnpacked<CData/*1:0*/, 512> Vfifo_controller_tb__ConstPool__TABLE_h35f553dd_0;
 
 VL_ATTR_COLD void Vfifo_controller_tb___024root___stl_sequent__TOP__0(Vfifo_controller_tb___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vfifo_controller_tb___024root___stl_sequent__TOP__0\n"); );
@@ -117,14 +117,6 @@ VL_ATTR_COLD void Vfifo_controller_tb___024root___stl_sequent__TOP__0(Vfifo_cont
         = (4U == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__count));
     vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_full__BRA__0__KET__ 
         = (4U == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__count));
-    vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__3__KET____DOT__fifo_j__empty 
-        = (0U == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__count));
-    vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__2__KET____DOT__fifo_j__empty 
-        = (0U == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__count));
-    vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__1__KET____DOT__fifo_j__empty 
-        = (0U == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__count));
-    vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__0__KET____DOT__fifo_j__empty 
-        = (0U == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__count));
     vlSelfRef.fifo_controller_tb__DOT__buf_addr = 0U;
     vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_wen = 0U;
     vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_din[0U] = 0U;
@@ -149,20 +141,18 @@ VL_ATTR_COLD void Vfifo_controller_tb___024root___stl_sequent__TOP__0(Vfifo_cont
         = vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__2__KET____DOT__fifo_j__data_out;
     vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_dout[3U] 
         = vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__3__KET____DOT__fifo_j__data_out;
-    __Vtableidx1 = (((((IData)(vlSelfRef.fifo_controller_tb__DOT__buf_valid_out) 
-                       << 8U) | (((0U == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__count)) 
-                                  << 7U) | ((0U == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__count)) 
-                                            << 6U))) 
-                     | (((0U == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__count)) 
-                         << 5U) | ((0U == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__count)) 
-                                   << 4U))) | (((IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__line_ctr) 
-                                                << 3U) 
-                                               | (((IData)(vlSelfRef.fifo_controller_tb__DOT__feed_done) 
-                                                   << 2U) 
-                                                  | (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__state))));
-    vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__next_state 
-        = Vfifo_controller_tb__ConstPool__TABLE_hb74ba7a4_0
-        [__Vtableidx1];
+    vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__3__KET____DOT__fifo_j__empty 
+        = ((IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__head) 
+           == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__tail));
+    vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__2__KET____DOT__fifo_j__empty 
+        = ((IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__head) 
+           == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__tail));
+    vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__1__KET____DOT__fifo_j__empty 
+        = ((IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__head) 
+           == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__tail));
+    vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__0__KET____DOT__fifo_j__empty 
+        = ((IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__head) 
+           == (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__tail));
     vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_ren = 0U;
     vlSelfRef.fifo_controller_tb__DOT__fifo_out[0U] = 0U;
     vlSelfRef.fifo_controller_tb__DOT__fifo_out[1U] = 0U;
@@ -264,6 +254,18 @@ VL_ATTR_COLD void Vfifo_controller_tb___024root___stl_sequent__TOP__0(Vfifo_cont
                    >> 0x10U);
         }
     }
+    __Vtableidx1 = (((((IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__inter_ctr) 
+                       << 7U) | ((IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__3__KET____DOT__fifo_j__empty) 
+                                 << 6U)) | (((IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__2__KET____DOT__fifo_j__empty) 
+                                             << 5U) 
+                                            | ((IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__1__KET____DOT__fifo_j__empty) 
+                                               << 4U))) 
+                    | (((IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT____Vcellout__fifo_gen__BRA__0__KET____DOT__fifo_j__empty) 
+                        << 3U) | (((IData)(vlSelfRef.fifo_controller_tb__DOT__feed_done) 
+                                   << 2U) | (IData)(vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__state))));
+    vlSelfRef.fifo_controller_tb__DOT__fifo_controller_inst__DOT__next_state 
+        = Vfifo_controller_tb__ConstPool__TABLE_h35f553dd_0
+        [__Vtableidx1];
 }
 
 VL_ATTR_COLD void Vfifo_controller_tb___024root___eval_triggers__stl(Vfifo_controller_tb___024root* vlSelf);
@@ -369,6 +371,7 @@ VL_ATTR_COLD void Vfifo_controller_tb___024root___ctor_var_reset(Vfifo_controlle
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__col_ctr = VL_RAND_RESET_I(2);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__en_sig = VL_RAND_RESET_I(4);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__en_sig_comb = VL_RAND_RESET_I(4);
+    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__inter_ctr = VL_RAND_RESET_I(2);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__state = VL_RAND_RESET_I(2);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__next_state = VL_RAND_RESET_I(2);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__en_ctr = VL_RAND_RESET_I(3);
@@ -391,29 +394,29 @@ VL_ATTR_COLD void Vfifo_controller_tb___024root___ctor_var_reset(Vfifo_controlle
     for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__mem[__Vi0] = VL_RAND_RESET_I(16);
     }
-    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__head = VL_RAND_RESET_I(3);
-    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__tail = VL_RAND_RESET_I(3);
+    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__head = VL_RAND_RESET_I(2);
+    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__tail = VL_RAND_RESET_I(2);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__count = VL_RAND_RESET_I(3);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__0__KET____DOT__fifo_j__DOT__unnamedblk1__DOT__i = 0;
     for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__mem[__Vi0] = VL_RAND_RESET_I(16);
     }
-    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__head = VL_RAND_RESET_I(3);
-    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__tail = VL_RAND_RESET_I(3);
+    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__head = VL_RAND_RESET_I(2);
+    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__tail = VL_RAND_RESET_I(2);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__count = VL_RAND_RESET_I(3);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__1__KET____DOT__fifo_j__DOT__unnamedblk1__DOT__i = 0;
     for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__mem[__Vi0] = VL_RAND_RESET_I(16);
     }
-    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__head = VL_RAND_RESET_I(3);
-    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__tail = VL_RAND_RESET_I(3);
+    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__head = VL_RAND_RESET_I(2);
+    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__tail = VL_RAND_RESET_I(2);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__count = VL_RAND_RESET_I(3);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__2__KET____DOT__fifo_j__DOT__unnamedblk1__DOT__i = 0;
     for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__mem[__Vi0] = VL_RAND_RESET_I(16);
     }
-    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__head = VL_RAND_RESET_I(3);
-    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__tail = VL_RAND_RESET_I(3);
+    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__head = VL_RAND_RESET_I(2);
+    vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__tail = VL_RAND_RESET_I(2);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__count = VL_RAND_RESET_I(3);
     vlSelf->fifo_controller_tb__DOT__fifo_controller_inst__DOT__fifo_gen__BRA__3__KET____DOT__fifo_j__DOT__unnamedblk1__DOT__i = 0;
     vlSelf->__Vtrigprevexpr___TOP__fifo_controller_tb__DOT__clk__0 = VL_RAND_RESET_I(1);

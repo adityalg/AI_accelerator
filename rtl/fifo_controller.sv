@@ -74,6 +74,8 @@ module fifo_controller (
   logic signed [N-1:0] en_sig;
   logic signed [N-1:0] en_sig_comb;
 
+  logic [1:0] inter_ctr;
+
   // logic feed_done;
 
 
@@ -96,9 +98,10 @@ module fifo_controller (
     case (state)
         RESET: next_state = INTER;
 
-        INTER : next_state = buffer_in_valid ? FILL : INTER;
+        INTER : next_state = inter_ctr == 3 ? FILL : INTER;
 
-        FILL : next_state = (line_ctr == '1) & (~&fifo_empty)  ? FEED : FILL;
+        // FILL : next_state = (line_ctr == '1) & (~&fifo_empty)  ? FEED : FILL;
+        FILL : next_state = (~&fifo_empty) ? FEED : FILL;
 
         FEED : next_state = feed_done ? RESET : FEED;
 
@@ -114,6 +117,7 @@ module fifo_controller (
         col_ctr  <= '0;
         addr_reg <= '0;
         en_ctr <= '0;
+        inter_ctr <= '0;
 
     end else begin
 
@@ -130,6 +134,8 @@ module fifo_controller (
                 en_ctr <= en_ctr + 1;
             end else en_ctr <= en_ctr;
         end
+
+        if (state == INTER) inter_ctr <= inter_ctr + 1;
     end
   end
 
@@ -229,9 +235,10 @@ module fifo_controller (
 
         for (int i = 0; i < FIF_LINES; i++) begin
           fifo_out[i] = fifo_dout[i];
+          fifo_out_valid[i] = 1;
         end
 
-        fifo_out_valid = '1;
+        // fifo_out_valid = '1;
 
       end
       default: begin
