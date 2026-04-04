@@ -19,7 +19,7 @@ Vfifo_controller_tb__Syms::Vfifo_controller_tb__Syms(VerilatedContext* contextp,
     , TOP{this, namep}
 {
         // Check resources
-        Verilated::stackCheck(206);
+        Verilated::stackCheck(780);
     // Configure time unit / time precision
     _vm_contextp__->timeunit(-9);
     _vm_contextp__->timeprecision(-12);

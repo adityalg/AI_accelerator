@@ -1,0 +1,22 @@
+
+read_verilog -sv ../../../rtl/pe.sv ../../../rtl/lib/beh_lib.sv
+
+# Use YOUR actual liberty file
+read_liberty -lib ~/icsprout55-pdk/IP/STD_cell/ics55_LLSC_H7C_V1p10C100/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_typ_tt_1p2_25_nldm.lib
+
+synth -top pe
+
+# Flip-flop mapping
+dfflibmap -liberty ~/icsprout55-pdk/IP/STD_cell/ics55_LLSC_H7C_V1p10C100/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_typ_tt_1p2_25_nldm.lib
+
+# Technology mapping
+abc -liberty ~/icsprout55-pdk/IP/STD_cell/ics55_LLSC_H7C_V1p10C100/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_typ_tt_1p2_25_nldm.lib
+
+clean
+
+# Area report using SAME liberty
+stat -liberty ~/icsprout55-pdk/IP/STD_cell/ics55_LLSC_H7C_V1p10C100/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_typ_tt_1p2_25_nldm.lib
+
+write_verilog ../synth/pe_mapped.v
+
+show pe
