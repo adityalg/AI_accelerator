@@ -221,6 +221,10 @@ class alignas(VL_CACHE_LINE_BYTES) Vmme_tb___024root final : public VerilatedMod
         CData/*0:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__3__KET____DOT__PE__DOT__in_valid_r2_b;
         CData/*2:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__3__KET____DOT__PE__DOT__counter;
         CData/*0:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__3__KET____DOT__PE__DOT__last_mac;
+        CData/*3:0*/ mme_tb__DOT__obuf_inst__DOT__counter_row1;
+        CData/*3:0*/ mme_tb__DOT__obuf_inst__DOT__counter_row2;
+        CData/*3:0*/ mme_tb__DOT__obuf_inst__DOT__counter_row3;
+        CData/*3:0*/ mme_tb__DOT__obuf_inst__DOT__counter_row4;
         CData/*0:0*/ __VstlFirstIteration;
         CData/*0:0*/ __Vtrigprevexpr___TOP__mme_tb__DOT__clk__0;
         CData/*0:0*/ __VactContinue;
@@ -275,12 +279,12 @@ class alignas(VL_CACHE_LINE_BYTES) Vmme_tb___024root final : public VerilatedMod
         SData/*15:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__2__KET____DOT__genblk1__BRA__0__KET____DOT__PE__DOT__outA_r;
         SData/*15:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__2__KET____DOT__genblk1__BRA__0__KET____DOT__PE__DOT__outB_r;
         SData/*15:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__2__KET____DOT__genblk1__BRA__1__KET____DOT__PE__DOT__inA_reg;
+    };
+    struct {
         SData/*15:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__2__KET____DOT__genblk1__BRA__1__KET____DOT__PE__DOT__inB_reg;
         SData/*15:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__2__KET____DOT__genblk1__BRA__1__KET____DOT__PE__DOT__outA_r;
         SData/*15:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__2__KET____DOT__genblk1__BRA__1__KET____DOT__PE__DOT__outB_r;
         SData/*15:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__2__KET____DOT__genblk1__BRA__2__KET____DOT__PE__DOT__inA_reg;
-    };
-    struct {
         SData/*15:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__2__KET____DOT__genblk1__BRA__2__KET____DOT__PE__DOT__inB_reg;
         SData/*15:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__2__KET____DOT__genblk1__BRA__2__KET____DOT__PE__DOT__outA_r;
         SData/*15:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__2__KET____DOT__genblk1__BRA__2__KET____DOT__PE__DOT__outB_r;
@@ -340,13 +344,14 @@ class alignas(VL_CACHE_LINE_BYTES) Vmme_tb___024root final : public VerilatedMod
         IData/*31:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__1__KET____DOT__PE__DOT__product_reg;
         IData/*31:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__2__KET____DOT__PE__DOT__product_reg;
         IData/*31:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__3__KET____DOT__PE__DOT__product_reg;
+        IData/*31:0*/ mme_tb__DOT__obuf_inst__DOT__i;
+    };
+    struct {
         IData/*31:0*/ __VactIterCount;
         QData/*39:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__0__KET____DOT__genblk1__BRA__0__KET____DOT__PE__DOT__acc;
         QData/*39:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__0__KET____DOT__genblk1__BRA__0__KET____DOT__PE__DOT__acc_next_i;
         QData/*39:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__0__KET____DOT__genblk1__BRA__0__KET____DOT__PE__DOT__acc_next;
         QData/*39:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__0__KET____DOT__genblk1__BRA__1__KET____DOT__PE__DOT__acc;
-    };
-    struct {
         QData/*39:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__0__KET____DOT__genblk1__BRA__1__KET____DOT__PE__DOT__acc_next_i;
         QData/*39:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__0__KET____DOT__genblk1__BRA__1__KET____DOT__PE__DOT__acc_next;
         QData/*39:0*/ mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__0__KET____DOT__genblk1__BRA__2__KET____DOT__PE__DOT__acc;
@@ -406,17 +411,18 @@ class alignas(VL_CACHE_LINE_BYTES) Vmme_tb___024root final : public VerilatedMod
         VlUnpacked<SData/*15:0*/, 4> mme_tb__DOT__mme_inst__DOT__fifo_controller_inst__DOT__fifo_gen_a__BRA__2__KET____DOT__fifo_j__DOT__mem;
         VlUnpacked<SData/*15:0*/, 4> mme_tb__DOT__mme_inst__DOT__fifo_controller_inst__DOT__fifo_gen_a__BRA__3__KET____DOT__fifo_j__DOT__mem;
         VlUnpacked<SData/*15:0*/, 4> mme_tb__DOT__mme_inst__DOT__fifo_controller_inst__DOT__fifo_gen_b__BRA__0__KET____DOT__fifo_l__DOT__mem;
+    };
+    struct {
         VlUnpacked<SData/*15:0*/, 4> mme_tb__DOT__mme_inst__DOT__fifo_controller_inst__DOT__fifo_gen_b__BRA__1__KET____DOT__fifo_l__DOT__mem;
         VlUnpacked<SData/*15:0*/, 4> mme_tb__DOT__mme_inst__DOT__fifo_controller_inst__DOT__fifo_gen_b__BRA__2__KET____DOT__fifo_l__DOT__mem;
         VlUnpacked<SData/*15:0*/, 4> mme_tb__DOT__mme_inst__DOT__fifo_controller_inst__DOT__fifo_gen_b__BRA__3__KET____DOT__fifo_l__DOT__mem;
         VlUnpacked<VlUnpacked<SData/*15:0*/, 5>, 4> mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__A;
         VlUnpacked<VlUnpacked<SData/*15:0*/, 4>, 5> mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__B_mat;
-    };
-    struct {
         VlUnpacked<VlUnpacked<IData/*31:0*/, 4>, 4> mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__S;
         VlUnpacked<VlUnpacked<CData/*0:0*/, 4>, 4> mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__valid;
         VlUnpacked<VlUnpacked<CData/*0:0*/, 5>, 4> mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__pass_a;
         VlUnpacked<VlUnpacked<CData/*0:0*/, 4>, 5> mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__pass_b;
+        VlUnpacked<IData/*31:0*/, 16> mme_tb__DOT__obuf_inst__DOT__mem;
         VlUnpacked<CData/*0:0*/, 2> __Vm_traceActivity;
     };
     VlDelayScheduler __VdlySched;

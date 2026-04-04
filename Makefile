@@ -34,6 +34,6 @@ fifo_controller_test:
 	./obj_dir/Vfifo_controller_tb
 
 mme_test:
-	@verilator -Wall --cc --trace --timing -I ./rtl/include/global.svh ./tb/mme_tb.sv ./rtl/mme.sv ./rtl/fifo_controller.sv ./rtl/fifo.sv ./rtl/buffer.sv ./rtl/pe4x4.v ./rtl/pe_v2.v ./rtl/lib/beh_lib.sv --top-module mme_tb --exe ./verilator/mme_test.cpp 2>&1 > /dev/null
+	@verilator -Wall --cc --trace --timing -I ./rtl/include/global.svh ./tb/mme_tb.sv ./rtl/mme.sv ./rtl/fifo_controller.sv ./rtl/fifo.sv ./rtl/buffer.sv ./rtl/pe4x4.v ./rtl/pe_v2.v ./rtl/lib/beh_lib.sv ./rtl/op_buffer.v --top-module mme_tb --exe ./verilator/mme_test.cpp 2>&1 > /dev/null
 	@make -j -C obj_dir -f Vmme_tb.mk Vmme_tb 2>&1 > /dev/null
 	./obj_dir/Vmme_tb

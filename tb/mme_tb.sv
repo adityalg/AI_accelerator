@@ -119,6 +119,22 @@ module mme_tb;
 
     );
 
+    // output buffer
+    op_buffer obuf_inst (
+        .clk(clk),
+        .rst_n(rst_n),
+
+        .outputbus1(outputbus1),
+        .outputbus2(outputbus2),
+        .outputbus3(outputbus3),
+        .outputbus4(outputbus4),
+
+        .valid1(valid1),
+        .valid2(valid2),
+        .valid3(valid3),
+        .valid4(valid4)
+    );
+
 
     // test logic 
 

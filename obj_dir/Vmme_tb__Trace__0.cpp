@@ -1002,12 +1002,33 @@ void Vmme_tb___024root__trace_chg_0_sub_0(Vmme_tb___024root* vlSelf, VerilatedVc
         bufp->chgBit(oldp+738,(VL_LTS_IQQ(40, 0x7fffffffULL, vlSelfRef.mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__3__KET____DOT__PE__DOT__acc_next_i)));
         bufp->chgBit(oldp+739,(VL_GTS_IQQ(40, 0xff80000000ULL, vlSelfRef.mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__3__KET____DOT__PE__DOT__acc_next_i)));
         bufp->chgQData(oldp+740,(vlSelfRef.mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__3__KET____DOT__PE__DOT__acc_next),40);
+        bufp->chgIData(oldp+742,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__i),32);
+        bufp->chgIData(oldp+743,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[0]),32);
+        bufp->chgIData(oldp+744,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[1]),32);
+        bufp->chgIData(oldp+745,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[2]),32);
+        bufp->chgIData(oldp+746,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[3]),32);
+        bufp->chgIData(oldp+747,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[4]),32);
+        bufp->chgIData(oldp+748,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[5]),32);
+        bufp->chgIData(oldp+749,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[6]),32);
+        bufp->chgIData(oldp+750,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[7]),32);
+        bufp->chgIData(oldp+751,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[8]),32);
+        bufp->chgIData(oldp+752,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[9]),32);
+        bufp->chgIData(oldp+753,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[10]),32);
+        bufp->chgIData(oldp+754,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[11]),32);
+        bufp->chgIData(oldp+755,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[12]),32);
+        bufp->chgIData(oldp+756,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[13]),32);
+        bufp->chgIData(oldp+757,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[14]),32);
+        bufp->chgIData(oldp+758,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__mem[15]),32);
+        bufp->chgCData(oldp+759,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__counter_row1),4);
+        bufp->chgCData(oldp+760,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__counter_row2),4);
+        bufp->chgCData(oldp+761,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__counter_row3),4);
+        bufp->chgCData(oldp+762,(vlSelfRef.mme_tb__DOT__obuf_inst__DOT__counter_row4),4);
     }
-    bufp->chgBit(oldp+742,(vlSelfRef.mme_tb__DOT__clk));
-    bufp->chgBit(oldp+743,(vlSelfRef.mme_tb__DOT__rst_n));
-    bufp->chgBit(oldp+744,(vlSelfRef.mme_tb__DOT__flush_acc));
-    bufp->chgBit(oldp+745,(vlSelfRef.mme_tb__DOT__feed_done));
-    bufp->chgCData(oldp+746,(vlSelfRef.mme_tb__DOT__mme_inst__DOT__fifo_controller_inst__DOT__next_state),2);
+    bufp->chgBit(oldp+763,(vlSelfRef.mme_tb__DOT__clk));
+    bufp->chgBit(oldp+764,(vlSelfRef.mme_tb__DOT__rst_n));
+    bufp->chgBit(oldp+765,(vlSelfRef.mme_tb__DOT__flush_acc));
+    bufp->chgBit(oldp+766,(vlSelfRef.mme_tb__DOT__feed_done));
+    bufp->chgCData(oldp+767,(vlSelfRef.mme_tb__DOT__mme_inst__DOT__fifo_controller_inst__DOT__next_state),2);
 }
 
 void Vmme_tb___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {

@@ -19,7 +19,7 @@ Vmme_tb__Syms::Vmme_tb__Syms(VerilatedContext* contextp, const char* namep, Vmme
     , TOP{this, namep}
 {
         // Check resources
-        Verilated::stackCheck(182);
+        Verilated::stackCheck(232);
     // Configure time unit / time precision
     _vm_contextp__->timeunit(-9);
     _vm_contextp__->timeprecision(-12);

@@ -1454,6 +1454,14 @@ VL_ATTR_COLD void Vmme_tb___024root___ctor_var_reset(Vmme_tb___024root* vlSelf) 
     vlSelf->mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__3__KET____DOT__PE__DOT__acc_next_i = VL_RAND_RESET_Q(40);
     vlSelf->mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__3__KET____DOT__PE__DOT__last_mac = VL_RAND_RESET_I(1);
     vlSelf->mme_tb__DOT__mme_inst__DOT__pe4x4_inst__DOT__genblk1__BRA__3__KET____DOT__genblk1__BRA__3__KET____DOT__PE__DOT__acc_next = VL_RAND_RESET_Q(40);
+    vlSelf->mme_tb__DOT__obuf_inst__DOT__i = VL_RAND_RESET_I(32);
+    for (int __Vi0 = 0; __Vi0 < 16; ++__Vi0) {
+        vlSelf->mme_tb__DOT__obuf_inst__DOT__mem[__Vi0] = VL_RAND_RESET_I(32);
+    }
+    vlSelf->mme_tb__DOT__obuf_inst__DOT__counter_row1 = VL_RAND_RESET_I(4);
+    vlSelf->mme_tb__DOT__obuf_inst__DOT__counter_row2 = VL_RAND_RESET_I(4);
+    vlSelf->mme_tb__DOT__obuf_inst__DOT__counter_row3 = VL_RAND_RESET_I(4);
+    vlSelf->mme_tb__DOT__obuf_inst__DOT__counter_row4 = VL_RAND_RESET_I(4);
     vlSelf->__Vtrigprevexpr___TOP__mme_tb__DOT__clk__0 = VL_RAND_RESET_I(1);
     for (int __Vi0 = 0; __Vi0 < 2; ++__Vi0) {
         vlSelf->__Vm_traceActivity[__Vi0] = 0;
