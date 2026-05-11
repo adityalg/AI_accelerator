@@ -4,7 +4,7 @@
 localparam BUF_SIZE = 1024;
 // localparam BUF_WIDTH = 32;
 
-localparam N = 4;
+localparam N = 16;
 localparam W = 16;
 
 localparam OUT_WIDTH = 2*W;

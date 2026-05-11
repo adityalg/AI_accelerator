@@ -28,6 +28,11 @@ module fifo_controller (
 
     output logic [W-1:0] fifo_out_b[0:FIF_LINES-1],
     output logic [FIF_LINES-1:0] fifo_out_valid_b,
+    output logic [W-1:0] fifo_out_a[0:FIF_LINES-1],
+    output logic [FIF_LINES-1:0] fifo_out_valid_a,
+
+    output logic [W-1:0] fifo_out_b[0:FIF_LINES-1],
+    output logic [FIF_LINES-1:0] fifo_out_valid_b,
 
     input logic feed_done
 );
@@ -146,12 +151,18 @@ module fifo_controller (
         RESET: next_state = INTER;
 
         INTER : next_state = inter_ctr == $bits(inter_ctr)'(N-1) ? FEED : INTER;
+        INTER : next_state = inter_ctr == $bits(inter_ctr)'(N-1) ? FEED : INTER;
 
+        // FILL : next_state = (line_ctr == '1) & (~&fifo_empty)  ? FEED : FILL;
+        // FILL : next_state = (~&fifo_empty) ? FEED : FILL;
         // FILL : next_state = (line_ctr == '1) & (~&fifo_empty)  ? FEED : FILL;
         // FILL : next_state = (~&fifo_empty) ? FEED : FILL;
 
         FEED : next_state = feed_done ? RESET : FEED;
 
+        default : begin
+          next_state = RESET;
+        end
         default : begin
           next_state = RESET;
         end
@@ -167,7 +178,13 @@ module fifo_controller (
         col_ctr  <= '0;
         addr_reg_a <= '0;
         addr_reg_b <= '0;
+        addr_reg_a <= '0;
+        addr_reg_b <= '0;
         en_ctr <= '0;
+        inter_ctr <= '0;
+
+        fifo_out_valid_a <= '0;
+        fifo_out_valid_b <= '0;
         inter_ctr <= '0;
 
         fifo_out_valid_a <= '0;
@@ -221,8 +238,18 @@ module fifo_controller (
     for (int i = 0; i < N; i++) begin
       fifo_din_a[i] = '0;
       fifo_din_b[i] = '0;
+      fifo_din_a[i] = '0;
+      fifo_din_b[i] = '0;
     end
 
+    fifo_wen_a = '0;
+    fifo_ren_a = '0;
+
+    fifo_wen_b = '0;
+    fifo_ren_b = '0;
+
+    buf_addr_a = '0;
+    buf_req_a  = '0;
     fifo_wen_a = '0;
     fifo_ren_a = '0;
 
@@ -234,12 +261,18 @@ module fifo_controller (
 
     buf_addr_b = '0;
     buf_req_b  = '0;
+    buf_addr_b = '0;
+    buf_req_b  = '0;
 
     for (int i = 0; i < FIF_LINES; i++) begin
       fifo_out_a[i] = '0;
       fifo_out_b[i] = '0;
+      fifo_out_a[i] = '0;
+      fifo_out_b[i] = '0;
     end
 
+    // fifo_out_valid_a = '0;
+    // fifo_out_valid_b = '0;
     // fifo_out_valid_a = '0;
     // fifo_out_valid_b = '0;
     
@@ -265,9 +298,21 @@ module fifo_controller (
           if (buffer_in_valid_b) begin
             fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
             fifo_wen_b[line_ctr*B+i] = 1'b1;
+          if (buffer_in_valid_a) begin
+            fifo_din_a[line_ctr*B+i] = buffer_in_a[W*i+:W];
+            fifo_wen_a[line_ctr*B+i] = 1'b1;
+          end
+          if (buffer_in_valid_b) begin
+            fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
+            fifo_wen_b[line_ctr*B+i] = 1'b1;
           end
         end
 
+        buf_req_a = '1;
+        buf_addr_a = addr_reg_a;
+
+        buf_req_b = '1;
+        buf_addr_b = addr_reg_b;
         buf_req_a = '1;
         buf_addr_a = addr_reg_a;
 
@@ -278,7 +323,27 @@ module fifo_controller (
 
       //////////////////////////////////////////////////////////
       // FILL: begin
+      // FILL: begin
 
+      //   for (int i = 0; i < B; i++) begin
+      //     if (buffer_in_valid_a) begin
+      //       fifo_din_a[line_ctr*B+i] = buffer_in_a[W*i+:W];
+      //       fifo_wen_a[line_ctr*B+i] = 1'b1;
+      //     end
+      //     if (buffer_in_valid_b) begin
+      //       fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
+      //       fifo_wen_b[line_ctr*B+i] = 1'b1;
+      //     end
+      //   end
+
+      //   buf_req_a = '1;
+      //   buf_addr_a = addr_reg_a;
+
+      //   buf_req_b = '1;
+      //   buf_addr_b = addr_reg_b;
+        
+
+      // end
       //   for (int i = 0; i < B; i++) begin
       //     if (buffer_in_valid_a) begin
       //       fifo_din_a[line_ctr*B+i] = buffer_in_a[W*i+:W];
@@ -311,6 +376,14 @@ module fifo_controller (
           if (buffer_in_valid_b) begin
             fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
             fifo_wen_b[line_ctr*B+i] = 1'b1;
+        for (int i = 0; i < B; i++) begin
+          if (buffer_in_valid_a) begin
+            fifo_din_a[line_ctr*B+i] = buffer_in_a[W*i+:W];
+            fifo_wen_a[line_ctr*B+i] = 1'b1;
+          end
+          if (buffer_in_valid_b) begin
+            fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
+            fifo_wen_b[line_ctr*B+i] = 1'b1;
           end
         end
 
@@ -320,8 +393,13 @@ module fifo_controller (
         buf_req_b = '1;
         buf_addr_b = addr_reg_b;
 
-        fifo_ren_a = {en_sig[0], en_sig[1], en_sig[2], en_sig[3]};
-        fifo_ren_b = {en_sig[0], en_sig[1], en_sig[2], en_sig[3]};
+        for (int i = 0; i < N ; i++ ) begin
+          fifo_ren_a[i] = en_sig[N-i];
+          fifo_ren_b[i] = en_sig[N-i];
+        end
+
+        // fifo_ren_a = {en_sig[0], en_sig[1], en_sig[2], en_sig[3]};
+        // fifo_ren_b = {en_sig[0], en_sig[1], en_sig[2], en_sig[3]};
 
         for (int i = 0; i < FIF_LINES; i++) begin
           fifo_out_a[i] = fifo_dout_a[i];
@@ -329,8 +407,14 @@ module fifo_controller (
 
           fifo_out_b[i] = fifo_dout_b[i];
           // fifo_out_valid_b[i] = 1;
+          fifo_out_a[i] = fifo_dout_a[i];
+          // fifo_out_valid_a[i] = 1;
+
+          fifo_out_b[i] = fifo_dout_b[i];
+          // fifo_out_valid_b[i] = 1;
         end
 
+        // fifo_out_valid = '1;
         // fifo_out_valid = '1;
 
       end
