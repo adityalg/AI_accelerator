@@ -1,0 +1,13 @@
+0.7
+2020.2
+Nov 14 2025
+12:36:23
+/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/buffer.sv,1776085503,systemVerilog,,/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo.sv,,buffer,,,./rtl/include,,,,,
+/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo.sv,1776085524,systemVerilog,,/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe4x4.v,,fifo,,,./rtl/include,,,,,
+/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv,1776085512,systemVerilog,,/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/buffer.sv,,fifo_controller,,,./rtl/include,,,,,
+/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/include/global.svh,1775536165,verilog,,,,,,,,,,,,
+/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/mme.sv,1776085534,systemVerilog,/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/buffer.sv;/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo.sv;/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv;/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/op_buffer.v;/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe4x4.v;/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v;/home/aditya-ranjan/Desktop/PE/systolic_array/tb/mme_tb.sv,/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv,/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/include/global.svh,$unit_mme_sv_4199164833;mme,,,./rtl/include,,,,,
+/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/op_buffer.v,1776085541,systemVerilog,,/home/aditya-ranjan/Desktop/PE/systolic_array/tb/mme_tb.sv,,op_buffer,,,./rtl/include,,,,,
+/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe4x4.v,1776085596,systemVerilog,,/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v,,pe4x4,,,./rtl/include,,,,,
+/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v,1776085563,systemVerilog,,/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/op_buffer.v,,pe_v2,,,./rtl/include,,,,,
+/home/aditya-ranjan/Desktop/PE/systolic_array/tb/mme_tb.sv,1776087623,systemVerilog,,,,mme_tb,,,./rtl/include,,,,,

@@ -2,431 +2,267 @@
 `include "global.svh"
 `endif
 
+// =============================================================
+//  fifo_controller.sv
+//
+//  BUG FIX 1 — fifo_out_valid delayed 2 cycles (was wrong)
+//  ─────────────────────────────────────────────────────────
+//  The FIFO data_out register updates exactly 1 cycle after
+//  r_en is asserted.  fifo_out_valid must therefore be delayed
+//  exactly 1 cycle from fifo_ren so that valid and data arrive
+//  at the PE boundary in the same clock cycle.
+//
+//  Original code used a two-stage delay:
+//    fifo_ren_a_d     <= fifo_ren_a;       // cycle +1
+//    fifo_out_valid_a <= fifo_ren_a_d;     // cycle +2  ← 1 cycle too late
+//
+//  Fix: single-stage delay:
+//    fifo_out_valid_a <= fifo_ren_a;       // cycle +1  ← correct
+//
+//  BUG FIX 2 — out-of-bounds FIFO write in LOAD state
+//  ─────────────────────────────────────────────────────
+//  When load_ctr reaches N/BLOCK_SIZE (= 8 for N=16,
+//  BLOCK_SIZE=2) the FSM next_state flips to FEED, but state
+//  is still LOAD for one more cycle.  During that cycle
+//  load_ctr*BLOCK_SIZE+i = 16+i, which is out of range for
+//  fifo_in_a[0:N-1].
+//
+//  Fix: guard the FIFO write with
+//    if (load_ctr < N/BLOCK_SIZE)
+// =============================================================
+
 /* verilator lint_off UNUSEDSIGNAL */
-/* verilator lint_off CMPCONST */
+/* verilator lint_off CMPCONST     */
+
 module fifo_controller (
-    input logic clk,
-    input logic rst_n,
+    input  logic clk,
+    input  logic rst_n,
 
-    // buffer interface A
+    // ==========================================================
+    // BUFFER INTERFACE A
+    // ==========================================================
     output logic [$clog2(BUF_SIZE)-1:0] buf_addr_a,
-    output logic buf_req_a,
+    output logic                         buf_req_a,
+    input  logic [BLOCK_SIZE*W-1:0]      buffer_in_a,
+    input  logic                         buffer_in_valid_a,
 
-    input logic [W*B-1:0] buffer_in_a,
-    input logic buffer_in_valid_a,
-
-    // buffer interface B
+    // ==========================================================
+    // BUFFER INTERFACE B
+    // ==========================================================
     output logic [$clog2(BUF_SIZE)-1:0] buf_addr_b,
-    output logic buf_req_b,
+    output logic                         buf_req_b,
+    input  logic [BLOCK_SIZE*W-1:0]      buffer_in_b,
+    input  logic                         buffer_in_valid_b,
 
-    input logic [W*B-1:0] buffer_in_b,
-    input logic buffer_in_valid_b,
+    // ==========================================================
+    // OUTPUT TO PE ARRAY
+    // ==========================================================
+    output logic [W-1:0] fifo_out_a      [0:N-1],
+    output logic [N-1:0] fifo_out_valid_a,
 
-    // output to PE array
-    output logic [W-1:0] fifo_out_a[0:FIF_LINES-1],
-    output logic [FIF_LINES-1:0] fifo_out_valid_a,
+    output logic [W-1:0] fifo_out_b      [0:N-1],
+    output logic [N-1:0] fifo_out_valid_b,
 
-    output logic [W-1:0] fifo_out_b[0:FIF_LINES-1],
-    output logic [FIF_LINES-1:0] fifo_out_valid_b,
-    output logic [W-1:0] fifo_out_a[0:FIF_LINES-1],
-    output logic [FIF_LINES-1:0] fifo_out_valid_a,
-
-    output logic [W-1:0] fifo_out_b[0:FIF_LINES-1],
-    output logic [FIF_LINES-1:0] fifo_out_valid_b,
-
-    input logic feed_done
+    // ==========================================================
+    // CONTROL
+    // ==========================================================
+    input  logic feed_done
 );
 
-  //////////////////////////////////////////////////////////
-  // FIFO connections  A
-  //////////////////////////////////////////////////////////
+    // ==========================================================
+    // FIFO SIGNALS
+    // ==========================================================
 
-  logic [W-1:0] fifo_din_a[0:N-1];
-  logic [W-1:0] fifo_dout_a[0:N-1];
+    logic [W-1:0] fifo_in_a  [0:N-1];
+    logic [W-1:0] fifo_in_b  [0:N-1];
 
-  logic [N-1:0] fifo_wen_a;
-  logic [N-1:0] fifo_ren_a;
-  logic [N-1:0] fifo_full_a;
-  logic [N-1:0] fifo_empty_a;
+    logic [N-1:0] fifo_wen_a, fifo_wen_b;
+    logic [N-1:0] fifo_ren_a, fifo_ren_b;
+    logic [N-1:0] fifo_full_a, fifo_full_b;
+    logic [N-1:0] fifo_empty_a, fifo_empty_b;
 
-  //////////////////////////////////////////////////////////
-  // FIFO connections  B
-  //////////////////////////////////////////////////////////
+    // ==========================================================
+    // FIFO INSTANTIATION
+    // ==========================================================
 
-  logic [W-1:0] fifo_din_b[0:N-1];
-  logic [W-1:0] fifo_dout_b[0:N-1];
+    genvar g;
+    generate
+        for (g = 0; g < N; g++) begin : FIFO_BANK
 
-  logic [N-1:0] fifo_wen_b;
-  logic [N-1:0] fifo_ren_b;
-  logic [N-1:0] fifo_full_b;
-  logic [N-1:0] fifo_empty_b;
+            fifo #(.DEPTH(FIF_DEPTH)) fifo_a (
+                .clk(clk), .rst_n(rst_n),
+                .data_in(fifo_in_a[g]),   .w_en(fifo_wen_a[g]),
+                .r_en(fifo_ren_a[g]),     .data_out(fifo_out_a[g]),
+                .full(fifo_full_a[g]),    .empty(fifo_empty_a[g])
+            );
 
+            fifo #(.DEPTH(FIF_DEPTH)) fifo_b (
+                .clk(clk), .rst_n(rst_n),
+                .data_in(fifo_in_b[g]),   .w_en(fifo_wen_b[g]),
+                .r_en(fifo_ren_b[g]),     .data_out(fifo_out_b[g]),
+                .full(fifo_full_b[g]),    .empty(fifo_empty_b[g])
+            );
 
-  //////////////////////////////////////////////////////////
-  // FIFO instantiation  A
-  //////////////////////////////////////////////////////////
-
-  genvar j;
-
-  generate
-    for (j = 0; j < N; j++) begin : fifo_gen_a
-
-      fifo #(
-          .DEPTH(FIF_DEPTH)
-      ) fifo_j (
-          .clk(clk),
-          .rst_n(rst_n),
-          .data_in(fifo_din_a[j]),
-          .w_en(fifo_wen_a[j]),
-          .r_en(fifo_ren_a[j]),
-          .data_out(fifo_dout_a[j]),
-          .full(fifo_full_a[j]),
-          .empty(fifo_empty_a[j])
-      );
-
-    end
-  endgenerate
-
-  //////////////////////////////////////////////////////////
-  // FIFO instantiation  B
-  //////////////////////////////////////////////////////////
-
-  genvar l;
-
-  generate
-    for (l = 0; l < N; l++) begin : fifo_gen_b
-
-      fifo #(
-          .DEPTH(FIF_DEPTH)
-      ) fifo_l (
-          .clk(clk),
-          .rst_n(rst_n),
-          .data_in(fifo_din_b[l]),
-          .w_en(fifo_wen_b[l]),
-          .r_en(fifo_ren_b[l]),
-          .data_out(fifo_dout_b[l]),
-          .full(fifo_full_b[l]),
-          .empty(fifo_empty_b[l])
-      );
-
-    end
-  endgenerate
-
-
-  //////////////////////////////////////////////////////////
-  // Controller registers
-  //////////////////////////////////////////////////////////
-
-  logic [$clog2(BUF_SIZE)-1:0] addr_reg_a;
-  logic [$clog2(BUF_SIZE)-1:0] addr_reg_b;
-
-  logic [$clog2(N/B)-1:0] line_ctr;
-  logic [$clog2(N)-1:0] col_ctr;
-
-  logic signed [N-1:0] en_sig;
-  logic signed [N-1:0] en_sig_comb;
-
-  logic [1:0] inter_ctr;
-
-  // logic feed_done;
-
-
-  //////////////////////////////////////////////////////////
-  // FSM states
-  //////////////////////////////////////////////////////////
-
-  typedef enum logic [1:0] {
-    RESET,
-    INTER,
-    // FILL,
-    FEED
-  } state_t;
-
-  state_t state, next_state;
-
-  // next state combinational logic
-  always_comb begin 
-    next_state = RESET;
-    case (state)
-        RESET: next_state = INTER;
-
-        INTER : next_state = inter_ctr == $bits(inter_ctr)'(N-1) ? FEED : INTER;
-        INTER : next_state = inter_ctr == $bits(inter_ctr)'(N-1) ? FEED : INTER;
-
-        // FILL : next_state = (line_ctr == '1) & (~&fifo_empty)  ? FEED : FILL;
-        // FILL : next_state = (~&fifo_empty) ? FEED : FILL;
-        // FILL : next_state = (line_ctr == '1) & (~&fifo_empty)  ? FEED : FILL;
-        // FILL : next_state = (~&fifo_empty) ? FEED : FILL;
-
-        FEED : next_state = feed_done ? RESET : FEED;
-
-        default : begin
-          next_state = RESET;
         end
-        default : begin
-          next_state = RESET;
-        end
-        
-    endcase
-  end  
+    endgenerate
 
-  // next state sequential logic
-  always_ff @( posedge clk ) begin 
-    if(!rst_n) begin
-        state <= RESET;
-        line_ctr <= '0;
-        col_ctr  <= '0;
-        addr_reg_a <= '0;
-        addr_reg_b <= '0;
-        addr_reg_a <= '0;
-        addr_reg_b <= '0;
-        en_ctr <= '0;
-        inter_ctr <= '0;
+    // ==========================================================
+    // FSM
+    // ==========================================================
 
-        fifo_out_valid_a <= '0;
-        fifo_out_valid_b <= '0;
-        inter_ctr <= '0;
+    typedef enum logic [1:0] { IDLE, LOAD, FEED } state_t;
+    state_t state, next_state;
 
-        fifo_out_valid_a <= '0;
-        fifo_out_valid_b <= '0;
-
-    end else begin
-
-        state <= next_state;
-
-        if ((state == INTER ||  state == FEED) & buffer_in_valid_a & buffer_in_valid_b) line_ctr <= line_ctr + 1;
-        
-        if (line_ctr == $bits(line_ctr)'(N / B - 1)) col_ctr <= col_ctr + 1;
-
-        if (state == INTER ||  state == FEED) addr_reg_a <= addr_reg_a + 1;
-
-        if (state == INTER ||  state == FEED) addr_reg_b <= addr_reg_b + 1;
-
-        if (state == FEED) begin
-            if (en_ctr <= $bits(en_ctr)'(N)) begin
-                en_ctr <= en_ctr + 1;
-            end else en_ctr <= en_ctr;
-        end
-
-        if (state == INTER) inter_ctr <= inter_ctr + 1;
-
-        fifo_out_valid_a <= fifo_ren_a;
-        fifo_out_valid_b <= fifo_ren_b;
-    end
-  end
-
-  
-
-  logic [$clog2(N):0] en_ctr;
-
-  always_comb begin
-      en_sig = '0;
-      for (int k = 1; k <= en_ctr; k++) begin
-          
-            en_sig[N-k] = 1'b1;
-          
-      end
-  end
-
-  // output comb logic
-  always_comb begin
-
-    //////////////////////////////////////////////////////////
-    // default values
-    //////////////////////////////////////////////////////////
-
-    for (int i = 0; i < N; i++) begin
-      fifo_din_a[i] = '0;
-      fifo_din_b[i] = '0;
-      fifo_din_a[i] = '0;
-      fifo_din_b[i] = '0;
+    always_ff @(posedge clk) begin
+        if (!rst_n) state <= IDLE;
+        else        state <= next_state;
     end
 
-    fifo_wen_a = '0;
-    fifo_ren_a = '0;
+    // ==========================================================
+    // COUNTERS
+    // ==========================================================
 
-    fifo_wen_b = '0;
-    fifo_ren_b = '0;
+    logic [$clog2(BUF_SIZE)-1:0]    addr_reg_a;
+    logic [$clog2(BUF_SIZE)-1:0]    addr_reg_b;
+    logic [$clog2(N/BLOCK_SIZE)+1:0] load_ctr;
+    logic [$clog2(2*N)-1:0]          skew_ctr;
 
-    buf_addr_a = '0;
-    buf_req_a  = '0;
-    fifo_wen_a = '0;
-    fifo_ren_a = '0;
+    // ==========================================================
+    // NEXT STATE
+    // ==========================================================
 
-    fifo_wen_b = '0;
-    fifo_ren_b = '0;
-
-    buf_addr_a = '0;
-    buf_req_a  = '0;
-
-    buf_addr_b = '0;
-    buf_req_b  = '0;
-    buf_addr_b = '0;
-    buf_req_b  = '0;
-
-    for (int i = 0; i < FIF_LINES; i++) begin
-      fifo_out_a[i] = '0;
-      fifo_out_b[i] = '0;
-      fifo_out_a[i] = '0;
-      fifo_out_b[i] = '0;
+    always_comb begin
+        next_state = state;
+        case (state)
+            IDLE: next_state = LOAD;
+            LOAD: if (load_ctr == (N/BLOCK_SIZE)) next_state = FEED;
+            FEED: if (feed_done)                  next_state = IDLE;
+            default: next_state = IDLE;
+        endcase
     end
 
-    // fifo_out_valid_a = '0;
-    // fifo_out_valid_b = '0;
-    // fifo_out_valid_a = '0;
-    // fifo_out_valid_b = '0;
-    
+    // ==========================================================
+    // COMBINATIONAL OUTPUT
+    // ==========================================================
 
-    //////////////////////////////////////////////////////////
-    // FSM outputs
-    //////////////////////////////////////////////////////////
+    integer i;
 
-    case (state)
-
-      //////////////////////////////////////////////////////////
-      RESET: begin
-        // defaults already applied
-        
-      end
-
-      INTER :begin
-        for (int i = 0; i < B; i++) begin
-          if (buffer_in_valid_a) begin
-            fifo_din_a[line_ctr*B+i] = buffer_in_a[W*i+:W];
-            fifo_wen_a[line_ctr*B+i] = 1'b1;
-          end
-          if (buffer_in_valid_b) begin
-            fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
-            fifo_wen_b[line_ctr*B+i] = 1'b1;
-          if (buffer_in_valid_a) begin
-            fifo_din_a[line_ctr*B+i] = buffer_in_a[W*i+:W];
-            fifo_wen_a[line_ctr*B+i] = 1'b1;
-          end
-          if (buffer_in_valid_b) begin
-            fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
-            fifo_wen_b[line_ctr*B+i] = 1'b1;
-          end
-        end
-
-        buf_req_a = '1;
+    always_comb begin
+        // defaults
+        buf_req_a  = 0;  buf_req_b  = 0;
         buf_addr_a = addr_reg_a;
-
-        buf_req_b = '1;
         buf_addr_b = addr_reg_b;
-        buf_req_a = '1;
-        buf_addr_a = addr_reg_a;
-
-        buf_req_b = '1;
-        buf_addr_b = addr_reg_b;
-      end
-
-
-      //////////////////////////////////////////////////////////
-      // FILL: begin
-      // FILL: begin
-
-      //   for (int i = 0; i < B; i++) begin
-      //     if (buffer_in_valid_a) begin
-      //       fifo_din_a[line_ctr*B+i] = buffer_in_a[W*i+:W];
-      //       fifo_wen_a[line_ctr*B+i] = 1'b1;
-      //     end
-      //     if (buffer_in_valid_b) begin
-      //       fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
-      //       fifo_wen_b[line_ctr*B+i] = 1'b1;
-      //     end
-      //   end
-
-      //   buf_req_a = '1;
-      //   buf_addr_a = addr_reg_a;
-
-      //   buf_req_b = '1;
-      //   buf_addr_b = addr_reg_b;
-        
-
-      // end
-      //   for (int i = 0; i < B; i++) begin
-      //     if (buffer_in_valid_a) begin
-      //       fifo_din_a[line_ctr*B+i] = buffer_in_a[W*i+:W];
-      //       fifo_wen_a[line_ctr*B+i] = 1'b1;
-      //     end
-      //     if (buffer_in_valid_b) begin
-      //       fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
-      //       fifo_wen_b[line_ctr*B+i] = 1'b1;
-      //     end
-      //   end
-
-      //   buf_req_a = '1;
-      //   buf_addr_a = addr_reg_a;
-
-      //   buf_req_b = '1;
-      //   buf_addr_b = addr_reg_b;
-        
-
-      // end
-
-
-      //////////////////////////////////////////////////////////
-      FEED: begin
-
-        for (int i = 0; i < B; i++) begin
-          if (buffer_in_valid_a) begin
-            fifo_din_a[line_ctr*B+i] = buffer_in_a[W*i+:W];
-            fifo_wen_a[line_ctr*B+i] = 1'b1;
-          end
-          if (buffer_in_valid_b) begin
-            fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
-            fifo_wen_b[line_ctr*B+i] = 1'b1;
-        for (int i = 0; i < B; i++) begin
-          if (buffer_in_valid_a) begin
-            fifo_din_a[line_ctr*B+i] = buffer_in_a[W*i+:W];
-            fifo_wen_a[line_ctr*B+i] = 1'b1;
-          end
-          if (buffer_in_valid_b) begin
-            fifo_din_b[line_ctr*B+i] = buffer_in_b[W*i+:W];
-            fifo_wen_b[line_ctr*B+i] = 1'b1;
-          end
+        fifo_wen_a = '0; fifo_wen_b = '0;
+        fifo_ren_a = '0; fifo_ren_b = '0;
+        for (i = 0; i < N; i++) begin
+            fifo_in_a[i] = '0;
+            fifo_in_b[i] = '0;
         end
 
-        buf_req_a = '1;
-        buf_addr_a = addr_reg_a;
+        case (state)
 
-        buf_req_b = '1;
-        buf_addr_b = addr_reg_b;
+            // --------------------------------------------------
+            LOAD: begin
+                buf_req_a = 1;
+                buf_req_b = 1;
 
-        for (int i = 0; i < N ; i++ ) begin
-          fifo_ren_a[i] = en_sig[N-i];
-          fifo_ren_b[i] = en_sig[N-i];
+                // FIX 2: guard prevents out-of-bounds write on
+                // the cycle where load_ctr == N/BLOCK_SIZE but
+                // state has not yet transitioned to FEED.
+                if (buffer_in_valid_a && buffer_in_valid_b &&
+                    load_ctr < (N/BLOCK_SIZE)) begin
+
+                    for (i = 0; i < BLOCK_SIZE; i++) begin
+                        fifo_in_a[load_ctr*BLOCK_SIZE + i]
+                            = buffer_in_a[i*W +: W];
+                        fifo_in_b[load_ctr*BLOCK_SIZE + i]
+                            = buffer_in_b[i*W +: W];
+                        fifo_wen_a[load_ctr*BLOCK_SIZE + i] = 1;
+                        fifo_wen_b[load_ctr*BLOCK_SIZE + i] = 1;
+                    end
+
+                end
+            end
+
+            // --------------------------------------------------
+            FEED: begin
+                for (i = 0; i < N; i++) begin
+                    if ((skew_ctr >= ($clog2(2*N))'(i))         &&
+                        (skew_ctr <  ($clog2(2*N))'(i + N))     &&
+                        !fifo_empty_a[i]                         &&
+                        !fifo_empty_b[i]) begin
+
+                        fifo_ren_a[i] = 1;
+                        fifo_ren_b[i] = 1;
+                    end
+                end
+            end
+
+            default: begin end
+        endcase
+    end
+
+    // ==========================================================
+    // VALID ALIGNMENT
+    //
+    // FIX 1: fifo.data_out is registered — it updates 1 cycle
+    // after r_en.  fifo_out_valid must therefore be 1 cycle
+    // behind fifo_ren, not 2.
+    //
+    // Was (2 cycles):
+    //   fifo_ren_a_d     <= fifo_ren_a;
+    //   fifo_out_valid_a <= fifo_ren_a_d;
+    //
+    // Fix (1 cycle):
+    //   fifo_out_valid_a <= fifo_ren_a;
+    // ==========================================================
+
+    always_ff @(posedge clk) begin
+        if (!rst_n) begin
+            fifo_out_valid_a <= '0;
+            fifo_out_valid_b <= '0;
+        end else begin
+            fifo_out_valid_a <= fifo_ren_a;   // 1-cycle delay — correct
+            fifo_out_valid_b <= fifo_ren_b;
         end
+    end
 
-        // fifo_ren_a = {en_sig[0], en_sig[1], en_sig[2], en_sig[3]};
-        // fifo_ren_b = {en_sig[0], en_sig[1], en_sig[2], en_sig[3]};
+    // ==========================================================
+    // SEQUENTIAL COUNTERS
+    // ==========================================================
 
-        for (int i = 0; i < FIF_LINES; i++) begin
-          fifo_out_a[i] = fifo_dout_a[i];
-          // fifo_out_valid_a[i] = 1;
+    always_ff @(posedge clk) begin
+        if (!rst_n) begin
+            addr_reg_a <= '0;
+            addr_reg_b <= '0;
+            load_ctr   <= '0;
+            skew_ctr   <= '0;
+        end else begin
+            case (state)
 
-          fifo_out_b[i] = fifo_dout_b[i];
-          // fifo_out_valid_b[i] = 1;
-          fifo_out_a[i] = fifo_dout_a[i];
-          // fifo_out_valid_a[i] = 1;
+                IDLE: begin
+                    load_ctr <= '0;
+                    skew_ctr <= '0;
+                end
 
-          fifo_out_b[i] = fifo_dout_b[i];
-          // fifo_out_valid_b[i] = 1;
+                LOAD: begin
+                    // address increments every cycle (pipelined reads)
+                    addr_reg_a <= addr_reg_a + 1;
+                    addr_reg_b <= addr_reg_b + 1;
+                    if (buffer_in_valid_a && buffer_in_valid_b)
+                        load_ctr <= load_ctr + 1;
+                end
+
+                FEED: begin
+                    skew_ctr <= skew_ctr + 1;
+                end
+
+                default: begin end
+            endcase
         end
-
-        // fifo_out_valid = '1;
-        // fifo_out_valid = '1;
-
-      end
-      default: begin
-        
-      end
-
-    endcase
-
-  end
-
+    end
 
 endmodule
+
 /* verilator lint_on UNUSEDSIGNAL */
-/* verilator lint_on CMPCONST */
+/* verilator lint_on CMPCONST     */

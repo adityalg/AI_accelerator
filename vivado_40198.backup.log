@@ -1,0 +1,45 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Apr 13 19:31:04 2026
+# Process ID         : 40198
+# Current directory  : /home/aditya-ranjan/Desktop/PE/systolic_array
+# Command line       : vivado -mode batch -source synth.tcl
+# Log file           : /home/aditya-ranjan/Desktop/PE/systolic_array/vivado.log
+# Journal file       : /home/aditya-ranjan/Desktop/PE/systolic_array/vivado.jou
+# Running On         : aditya-ranjan-Vostro-3500
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+# CPU Frequency      : 3261.899 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 8035 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 12330 MB
+# Available Virtual  : 8611 MB
+#-----------------------------------------------------------
+source synth.tcl
+# read_verilog -sv rtl/mme.sv
+# read_verilog -sv rtl/fifo_controller.sv
+# read_verilog -sv rtl/buffer.sv
+# read_verilog -sv rtl/fifo.sv
+# read_verilog rtl/pe4x4.v
+# read_verilog rtl/pe_v2.v
+# read_verilog rtl/op_buffer.v
+# set_property include_dirs {rtl/include} [current_fileset]
+# synth_design -top mme
+Command: synth_design -top mme
+Starting synth_design
+Using part: xcvc1502-nsvg1369-1LHP-i-L
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvc1502'
+WARNING: [Common 17-348] Failed to get the license for feature 'Synthesis' and/or device 'xcvc1502'. Explanation: The license feature Synthesis could not be found.
+Resolution: Check the status of your licenses in the Vivado License Manager. For debug help search Xilinx Support for "Licensing FAQ". 
+0 Infos, 1 Warnings, 0 Critical Warnings and 1 Errors encountered.
+synth_design failed
+ERROR: [Common 17-345] A valid license was not found for feature 'Synthesis' and/or device 'xcvc1502'. Please run the Vivado License Manager for assistance in determining
+which features and devices are licensed for your system.
+Resolution: Check the status of your licenses in the Vivado License Manager. For debug help search Xilinx Support for "Licensing FAQ". If you are using a license server, verify that the license server is up and running a version of the xilinx daemon that is compatible with the version of Xilinx software that you are using. Note: Vivado 2021.1 and later versions require upgrading your license server tools to the Flex 11.17.2.0 versions. Please confirm with your license admin that the correct version of the license server tools are installed.
+INFO: [Common 17-206] Exiting Vivado at Mon Apr 13 19:31:12 2026...

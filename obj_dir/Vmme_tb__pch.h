@@ -5,7 +5,6 @@
 // unless using verilator public meta comments.
 // Suggest use Vmme_tb.h instead.
 
-
 #ifndef VERILATED_VMME_TB__PCH_H_
 #define VERILATED_VMME_TB__PCH_H_  // guard
 

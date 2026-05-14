@@ -3,22 +3,21 @@
 // See Vmme_tb.h for the primary calling header
 
 #include "Vmme_tb__pch.h"
-#include "Vmme_tb__Syms.h"
-#include "Vmme_tb___024unit.h"
 
-void Vmme_tb___024unit___ctor_var_reset(Vmme_tb___024unit* vlSelf);
 
-Vmme_tb___024unit::Vmme_tb___024unit(Vmme_tb__Syms* symsp, const char* v__name)
-    : VerilatedModule{v__name}
-    , vlSymsp{symsp}
- {
+Vmme_tb___024unit::Vmme_tb___024unit() = default;
+Vmme_tb___024unit::~Vmme_tb___024unit() = default;
+
+void Vmme_tb___024unit::ctor(Vmme_tb__Syms* symsp, const char* namep) {
+    vlSymsp = symsp;
+    vlNamep = strdup(Verilated::catName(vlSymsp->name(), namep));
     // Reset structure values
-    Vmme_tb___024unit___ctor_var_reset(this);
 }
 
 void Vmme_tb___024unit::__Vconfigure(bool first) {
     (void)first;  // Prevent unused variable warning
 }
 
-Vmme_tb___024unit::~Vmme_tb___024unit() {
+void Vmme_tb___024unit::dtor() {
+    VL_DO_DANGLING(std::free(const_cast<char*>(vlNamep)), vlNamep);
 }

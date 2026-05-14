@@ -110,17 +110,18 @@ module pe_v2 #(
 
   reg signed [ACC_WIDTH-1:0] acc_next;
 
-  always @(*) begin
-    if(last_mac)
-        acc_next = acc_next_i;   // INCLUDE last product
+ always @(*) begin
+
     if(overflow)
         acc_next = OUT_MAX;
-    if(underflow)
+
+    else if(underflow)
         acc_next = OUT_MIN;
+
     else
         acc_next = acc_next_i;
-  end
 
+end
   // sequential update (THIS is the key part)
   always @(posedge clk) begin
     if(!rst_n || flush_acc) begin

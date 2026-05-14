@@ -11,15 +11,18 @@
 
 class Vmme_tb__Syms;
 
-class alignas(VL_CACHE_LINE_BYTES) Vmme_tb___024unit final : public VerilatedModule {
+class alignas(VL_CACHE_LINE_BYTES) Vmme_tb___024unit final {
   public:
 
     // INTERNAL VARIABLES
-    Vmme_tb__Syms* const vlSymsp;
+    Vmme_tb__Syms* vlSymsp;
+    const char* vlNamep;
 
     // CONSTRUCTORS
-    Vmme_tb___024unit(Vmme_tb__Syms* symsp, const char* v__name);
+    Vmme_tb___024unit();
     ~Vmme_tb___024unit();
+    void ctor(Vmme_tb__Syms* symsp, const char* namep);
+    void dtor();
     VL_UNCOPYABLE(Vmme_tb___024unit);
 
     // INTERNAL METHODS

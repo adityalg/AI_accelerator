@@ -12,7 +12,7 @@ VM_TIMING = 1
 # Coverage output mode?  0/1 (from --coverage)
 VM_COVERAGE = 0
 # Parallel builds?  0/1 (from --output-split)
-VM_PARALLEL_BUILDS = 0
+VM_PARALLEL_BUILDS = 1
 # Tracing output mode?  0/1 (from --trace-fst/--trace-saif/--trace-vcd)
 VM_TRACE = 1
 # Tracing output mode in FST format?  0/1 (from --trace-fst)
@@ -25,38 +25,40 @@ VM_TRACE_VCD = 1
 ### Object file lists...
 # Generated module classes, fast-path, compile with highest optimization
 VM_CLASSES_FAST += \
-	Vmme_tb \
-	Vmme_tb___024root__DepSet_h15018fef__0 \
-	Vmme_tb___024root__DepSet_hcbaeb8f0__0 \
+  Vmme_tb \
+  Vmme_tb___024root__0 \
+  Vmme_tb___024root__1 \
+  Vmme_tb___024root__2 \
+  Vmme_tb___024root__3 \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
 VM_CLASSES_SLOW += \
-	Vmme_tb__ConstPool_0 \
-	Vmme_tb___024root__Slow \
-	Vmme_tb___024root__DepSet_h15018fef__0__Slow \
-	Vmme_tb___024root__DepSet_hcbaeb8f0__0__Slow \
-	Vmme_tb___024unit__Slow \
-	Vmme_tb___024unit__DepSet_h3020d8a8__0__Slow \
+  Vmme_tb__ConstPool__0__Slow \
+  Vmme_tb___024root__Slow \
+  Vmme_tb___024root__0__Slow \
+  Vmme_tb___024root__1__Slow \
+  Vmme_tb___024unit__Slow \
 
 # Generated support classes, fast-path, compile with highest optimization
 VM_SUPPORT_FAST += \
-	Vmme_tb__Trace__0 \
+  Vmme_tb__Trace__0 \
+  Vmme_tb__Trace__1 \
 
 # Generated support classes, non-fast-path, compile with low/medium optimization
 VM_SUPPORT_SLOW += \
-	Vmme_tb__Syms \
-	Vmme_tb__Trace__0__Slow \
-	Vmme_tb__TraceDecls__0__Slow \
+  Vmme_tb__Syms__Slow \
+  Vmme_tb__Trace__0__Slow \
+  Vmme_tb__Trace__1__Slow \
+  Vmme_tb__TraceDecls__0__Slow \
 
 # Global classes, need linked once per executable, fast-path, compile with highest optimization
 VM_GLOBAL_FAST += \
-	verilated \
-	verilated_vcd_c \
-	verilated_timing \
-	verilated_threads \
+  verilated \
+  verilated_vcd_c \
+  verilated_timing \
+  verilated_threads \
 
 # Global classes, need linked once per executable, non-fast-path, compile with low/medium optimization
 VM_GLOBAL_SLOW += \
-
 
 # Verilated -*- Makefile -*-

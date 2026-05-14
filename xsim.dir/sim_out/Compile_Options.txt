@@ -1,0 +1,1 @@
+"mme_tb" -debug "typical" -s "sim_out" 

@@ -1,0 +1,844 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Apr 13 19:43:46 2026
+# Process ID         : 40717
+# Current directory  : /home/aditya-ranjan/Desktop/PE/systolic_array
+# Command line       : vivado -mode batch -source synth.tcl
+# Log file           : /home/aditya-ranjan/Desktop/PE/systolic_array/vivado.log
+# Journal file       : /home/aditya-ranjan/Desktop/PE/systolic_array/vivado.jou
+# Running On         : aditya-ranjan-Vostro-3500
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+# CPU Frequency      : 1370.395 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 8035 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 12330 MB
+# Available Virtual  : 8616 MB
+#-----------------------------------------------------------
+source synth.tcl
+# read_verilog -sv rtl/mme.sv
+# read_verilog -sv rtl/fifo_controller.sv
+# read_verilog -sv rtl/buffer.sv
+# read_verilog -sv rtl/fifo.sv
+# read_verilog rtl/pe4x4.v
+# read_verilog rtl/pe_v2.v
+# read_verilog rtl/op_buffer.v
+# set_property include_dirs {rtl/include} [current_fileset]
+# set_part xc7a35tcpg236-1
+INFO: [Coretcl 2-1500] The part has been set to 'xc7a35tcpg236-1' for the current project only. Run set_part -help for more details. To evaluate different speed grades in the current design, use the set_speed_grade command, or use the open_checkpoint -part command to change the part used by an existing checkpoint design.
+INFO: [Runs 36-643] Strategy 'Vivado Advanced Implementation Defaults' used by Implementation Run impl_1 is not available in Vivado Implementation. Strategy 'Vivado Implementation Defaults' will be used instead
+INFO: [Runs 36-641] Report strategy 'Vivado Advanced Implementation Default Reports' used by Implementation Run impl_1 is not available in Vivado Implementation. Strategy 'Vivado Implementation Default Reports' will be used instead
+# synth_design -top mme
+Command: synth_design -top mme
+Starting synth_design
+Using part: xc7a35tcpg236-1
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 40756
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2096.414 ; gain = 457.047 ; free physical = 601 ; free virtual = 7026
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-9397] empty parameter declaration is only allowed in SystemVerilog mode [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe4x4.v:11]
+WARNING: [Synth 8-9397] empty parameter declaration is only allowed in SystemVerilog mode [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v:13]
+WARNING: [Synth 8-9397] empty parameter declaration is only allowed in SystemVerilog mode [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/op_buffer.v:13]
+INFO: [Synth 8-6157] synthesizing module 'mme' [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/mme.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'fifo_controller' [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'fifo' [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo.sv:5]
+	Parameter DEPTH bound to: 4 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'fifo' (0#1) [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo.sv:5]
+WARNING: [Synth 8-324] index -1 out of range [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv:211]
+WARNING: [Synth 8-324] index -2 out of range [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv:211]
+WARNING: [Synth 8-324] index -3 out of range [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv:211]
+INFO: [Synth 8-6155] done synthesizing module 'fifo_controller' (0#1) [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv:8]
+INFO: [Synth 8-6157] synthesizing module 'pe4x4' [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe4x4.v:6]
+INFO: [Synth 8-6157] synthesizing module 'pe_v2' [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'pe_v2' (0#1) [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v:8]
+INFO: [Synth 8-6155] done synthesizing module 'pe4x4' (0#1) [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe4x4.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'mme' (0#1) [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/mme.sv:5]
+WARNING: [Synth 8-6014] Unused sequential element col_ctr_reg was removed.  [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv:169]
+WARNING: [Synth 8-6014] Unused sequential element fifo_out_valid_b_reg was removed.  [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv:176]
+WARNING: [Synth 8-6014] Unused sequential element outA_r_reg was removed.  [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v:67]
+WARNING: [Synth 8-6014] Unused sequential element outB_r_reg was removed.  [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v:68]
+WARNING: [Synth 8-6014] Unused sequential element pass_valid_a_reg was removed.  [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v:45]
+WARNING: [Synth 8-6014] Unused sequential element pass_valid_b_reg was removed.  [/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v:46]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2185.383 ; gain = 546.016 ; free physical = 538 ; free virtual = 6951
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2203.195 ; gain = 563.828 ; free physical = 535 ; free virtual = 6948
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2203.195 ; gain = 563.828 ; free physical = 535 ; free virtual = 6948
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'fifo_controller'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                   RESET |                              001 |                               00
+                   INTER |                              100 |                               01
+                    FEED |                              010 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'fifo_controller'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2221.008 ; gain = 581.641 ; free physical = 515 ; free virtual = 6927
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   10 Bit       Adders := 1     
+	   2 Input    3 Bit       Adders := 33    
+	   2 Input    2 Bit       Adders := 17    
+	   2 Input    1 Bit       Adders := 1     
++---Registers : 
+	               40 Bit    Registers := 16    
+	               32 Bit    Registers := 4     
+	               16 Bit    Registers := 88    
+	               10 Bit    Registers := 1     
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 25    
+	                2 Bit    Registers := 17    
+	                1 Bit    Registers := 69    
++---Muxes : 
+	   2 Input   40 Bit        Muxes := 16    
+	   2 Input   32 Bit        Muxes := 12    
+	   4 Input   16 Bit        Muxes := 8     
+	   3 Input   16 Bit        Muxes := 16    
+	   3 Input   10 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 3     
+	   3 Input    4 Bit        Muxes := 3     
+	   4 Input    3 Bit        Muxes := 8     
+	   2 Input    3 Bit        Muxes := 19    
+	   3 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 17    
+	   4 Input    1 Bit        Muxes := 8     
+	   2 Input    1 Bit        Muxes := 69    
+	   3 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+DSP Report: Generating DSP acc_next_i, operation Mode is: C+(A2*B2)'.
+DSP Report: register inB_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register inA_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: register product_reg_reg is absorbed into DSP acc_next_i.
+DSP Report: operator acc_next_i is absorbed into DSP acc_next_i.
+DSP Report: operator product_reg0 is absorbed into DSP acc_next_i.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 2400.062 ; gain = 760.695 ; free physical = 389 ; free virtual = 6764
+---------------------------------------------------------------------------------
+ Sort Area is  acc_next_i_0 : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_10 : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_2 : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_3 : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_4 : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_5 : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_6 : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_7 : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_8 : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_9 : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_a : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_b : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_c : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_d : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_e : 0 0 : 2129 2129 : Used 1 time 0
+ Sort Area is  acc_next_i_f : 0 0 : 2129 2129 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
+|pe_v2       | C+(A2*B2)'  | 16     | 16     | 40     | -      | 40     | 1    | 1    | 0    | -    | -     | 1    | 0    | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 2400.062 ; gain = 760.695 ; free physical = 390 ; free virtual = 6774
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2400.062 ; gain = 760.695 ; free physical = 371 ; free virtual = 6763
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2521.875 ; gain = 882.508 ; free physical = 355 ; free virtual = 6727
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2521.875 ; gain = 882.508 ; free physical = 345 ; free virtual = 6725
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2521.875 ; gain = 882.508 ; free physical = 336 ; free virtual = 6725
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2521.875 ; gain = 882.508 ; free physical = 336 ; free virtual = 6725
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2521.875 ; gain = 882.508 ; free physical = 336 ; free virtual = 6725
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2521.875 ; gain = 882.508 ; free physical = 336 ; free virtual = 6725
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping   | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|pe_v2       | C'+(A'*B')'   | 30     | 18     | 48     | -      | 40     | 1    | 1    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B')'  | 30     | 18     | 48     | -      | 40     | 2    | 1    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B')'  | 30     | 18     | 48     | -      | 40     | 2    | 1    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B')'  | 30     | 18     | 48     | -      | 40     | 2    | 1    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A'*B'')'  | 30     | 18     | 48     | -      | 40     | 1    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B'')' | 30     | 18     | 48     | -      | 40     | 2    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B'')' | 30     | 18     | 48     | -      | 40     | 2    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B'')' | 30     | 18     | 48     | -      | 40     | 2    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A'*B'')'  | 30     | 18     | 48     | -      | 40     | 1    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B'')' | 30     | 18     | 48     | -      | 40     | 2    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B'')' | 30     | 18     | 48     | -      | 40     | 2    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B'')' | 30     | 18     | 48     | -      | 40     | 2    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A'*B'')'  | 30     | 18     | 48     | -      | 40     | 1    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B'')' | 30     | 18     | 48     | -      | 40     | 2    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B'')' | 30     | 18     | 48     | -      | 40     | 2    | 2    | 1    | -    | -     | 1    | 0    | 
+|pe_v2       | C'+(A''*B'')' | 30     | 18     | 48     | -      | 40     | 2    | 2    | 1    | -    | -     | 1    | 0    | 
++------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |BUFG    |     1|
+|2     |CARRY4  |    32|
+|3     |DSP48E1 |    16|
+|4     |LUT1    |    26|
+|5     |LUT2    |   944|
+|6     |LUT3    |    33|
+|7     |LUT4    |    35|
+|8     |LUT5    |   185|
+|9     |LUT6    |   446|
+|10    |FDRE    |  1161|
+|11    |FDSE    |     1|
+|12    |IBUF    |    70|
+|13    |OBUF    |   154|
++------+--------+------+
+
+Report Instance Areas: 
++------+-------------------------------+----------------+------+
+|      |Instance                       |Module          |Cells |
++------+-------------------------------+----------------+------+
+|1     |top                            |                |  3104|
+|2     |  fifo_controller_inst         |fifo_controller |  1246|
+|3     |    \fifo_gen_a[0].fifo_j      |fifo            |   147|
+|4     |    \fifo_gen_a[1].fifo_j      |fifo_15         |   148|
+|5     |    \fifo_gen_a[2].fifo_j      |fifo_16         |   147|
+|6     |    \fifo_gen_a[3].fifo_j      |fifo_17         |   148|
+|7     |    \fifo_gen_b[0].fifo_l      |fifo_18         |   148|
+|8     |    \fifo_gen_b[1].fifo_l      |fifo_19         |   149|
+|9     |    \fifo_gen_b[2].fifo_l      |fifo_20         |   148|
+|10    |    \fifo_gen_b[3].fifo_l      |fifo_21         |   149|
+|11    |  pe4x4_inst                   |pe4x4           |  1633|
+|12    |    \genblk1[0].genblk1[0].PE  |pe_v2           |   125|
+|13    |    \genblk1[0].genblk1[1].PE  |pe_v2_0         |    96|
+|14    |    \genblk1[0].genblk1[2].PE  |pe_v2_1         |   111|
+|15    |    \genblk1[0].genblk1[3].PE  |pe_v2_2         |    79|
+|16    |    \genblk1[1].genblk1[0].PE  |pe_v2_3         |   125|
+|17    |    \genblk1[1].genblk1[1].PE  |pe_v2_4         |    93|
+|18    |    \genblk1[1].genblk1[2].PE  |pe_v2_5         |   110|
+|19    |    \genblk1[1].genblk1[3].PE  |pe_v2_6         |    78|
+|20    |    \genblk1[2].genblk1[0].PE  |pe_v2_7         |   109|
+|21    |    \genblk1[2].genblk1[1].PE  |pe_v2_8         |    78|
+|22    |    \genblk1[2].genblk1[2].PE  |pe_v2_9         |    93|
+|23    |    \genblk1[2].genblk1[3].PE  |pe_v2_10        |    62|
+|24    |    \genblk1[3].genblk1[0].PE  |pe_v2_11        |   109|
+|25    |    \genblk1[3].genblk1[1].PE  |pe_v2_12        |    78|
+|26    |    \genblk1[3].genblk1[2].PE  |pe_v2_13        |    94|
+|27    |    \genblk1[3].genblk1[3].PE  |pe_v2_14        |    61|
++------+-------------------------------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2521.875 ; gain = 882.508 ; free physical = 336 ; free virtual = 6725
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 12 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2521.875 ; gain = 882.508 ; free physical = 336 ; free virtual = 6724
+Synthesis Optimization Complete : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2521.883 ; gain = 882.508 ; free physical = 336 ; free virtual = 6724
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2538.719 ; gain = 0.000 ; free physical = 490 ; free virtual = 6877
+INFO: [Netlist 29-17] Analyzing 48 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2678.270 ; gain = 0.000 ; free physical = 388 ; free virtual = 6774
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: c6e73c74
+INFO: [Common 17-83] Releasing license: Synthesis
+24 Infos, 12 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:21 ; elapsed = 00:00:19 . Memory (MB): peak = 2678.305 ; gain = 1038.938 ; free physical = 386 ; free virtual = 6773
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2097.633; main = 2097.633; forked = 345.220
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3419.695; main = 2678.273; forked = 1019.629
+# report_utilization
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Mon Apr 13 19:44:10 2026
+| Host         : aditya-ranjan-Vostro-3500 running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_utilization
+| Design       : mme
+| Device       : xc7a35tcpg236-1
+| Speed File   : -1
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Slice Logic
+1.1 Summary of Registers by Type
+2. Memory
+3. DSP
+4. IO and GT Specific
+5. Clocking
+6. Specific Feature
+7. Primitives
+8. Black Boxes
+9. Instantiated Netlists
+
+1. Slice Logic
+--------------
+
++-------------------------+------+-------+------------+-----------+-------+
+|        Site Type        | Used | Fixed | Prohibited | Available | Util% |
++-------------------------+------+-------+------------+-----------+-------+
+| Slice LUTs*             | 1534 |     0 |          0 |     20800 |  7.38 |
+|   LUT as Logic          | 1534 |     0 |          0 |     20800 |  7.38 |
+|   LUT as Memory         |    0 |     0 |          0 |      9600 |  0.00 |
+| Slice Registers         | 1162 |     0 |          0 |     41600 |  2.79 |
+|   Register as Flip Flop | 1162 |     0 |          0 |     41600 |  2.79 |
+|   Register as Latch     |    0 |     0 |          0 |     41600 |  0.00 |
+| F7 Muxes                |    0 |     0 |          0 |     16300 |  0.00 |
+| F8 Muxes                |    0 |     0 |          0 |      8150 |  0.00 |
+| Unique Control Sets     |   47 |       |          0 |      8150 |  0.58 |
++-------------------------+------+-------+------------+-----------+-------+
+* Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
+Warning! LUT value is adjusted to account for LUT combining.
+Warning! For any ECO changes, please run place_design if there are unplaced instances
+** Note: Available Control Sets calculated as Slice * 1, Review the Control Sets Report for more information regarding control sets.
+
+
+1.1 Summary of Registers by Type
+--------------------------------
+
++-------+--------------+-------------+--------------+
+| Total | Clock Enable | Synchronous | Asynchronous |
++-------+--------------+-------------+--------------+
+| 0     |            _ |           - |            - |
+| 0     |            _ |           - |          Set |
+| 0     |            _ |           - |        Reset |
+| 0     |            _ |         Set |            - |
+| 0     |            _ |       Reset |            - |
+| 0     |          Yes |           - |            - |
+| 0     |          Yes |           - |          Set |
+| 0     |          Yes |           - |        Reset |
+| 1     |          Yes |         Set |            - |
+| 1161  |          Yes |       Reset |            - |
++-------+--------------+-------------+--------------+
+
+
+2. Memory
+---------
+
++----------------+------+-------+------------+-----------+-------+
+|    Site Type   | Used | Fixed | Prohibited | Available | Util% |
++----------------+------+-------+------------+-----------+-------+
+| Block RAM Tile |    0 |     0 |          0 |        50 |  0.00 |
+|   RAMB36/FIFO* |    0 |     0 |          0 |        50 |  0.00 |
+|   RAMB18       |    0 |     0 |          0 |       100 |  0.00 |
++----------------+------+-------+------------+-----------+-------+
+* Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E1 or one FIFO18E1. However, if a FIFO18E1 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E1
+
+
+3. DSP
+------
+
++----------------+------+-------+------------+-----------+-------+
+|    Site Type   | Used | Fixed | Prohibited | Available | Util% |
++----------------+------+-------+------------+-----------+-------+
+| DSPs           |   16 |     0 |          0 |        90 | 17.78 |
+|   DSP48E1 only |   16 |       |            |           |       |
++----------------+------+-------+------------+-----------+-------+
+
+
+4. IO and GT Specific
+---------------------
+
++-----------------------------+------+-------+------------+-----------+--------+
+|          Site Type          | Used | Fixed | Prohibited | Available |  Util% |
++-----------------------------+------+-------+------------+-----------+--------+
+| Bonded IOB                  |  224 |     0 |          0 |       106 | 211.32 |
+| Bonded IPADs                |    0 |     0 |          0 |        10 |   0.00 |
+| Bonded OPADs                |    0 |     0 |          0 |         4 |   0.00 |
+| PHY_CONTROL                 |    0 |     0 |          0 |         5 |   0.00 |
+| PHASER_REF                  |    0 |     0 |          0 |         5 |   0.00 |
+| OUT_FIFO                    |    0 |     0 |          0 |        20 |   0.00 |
+| IN_FIFO                     |    0 |     0 |          0 |        20 |   0.00 |
+| IDELAYCTRL                  |    0 |     0 |          0 |         5 |   0.00 |
+| IBUFDS                      |    0 |     0 |          0 |       104 |   0.00 |
+| GTPE2_CHANNEL               |    0 |     0 |          0 |         2 |   0.00 |
+| PHASER_OUT/PHASER_OUT_PHY   |    0 |     0 |          0 |        20 |   0.00 |
+| PHASER_IN/PHASER_IN_PHY     |    0 |     0 |          0 |        20 |   0.00 |
+| IDELAYE2/IDELAYE2_FINEDELAY |    0 |     0 |          0 |       250 |   0.00 |
+| IBUFDS_GTE2                 |    0 |     0 |          0 |         2 |   0.00 |
+| ILOGIC                      |    0 |     0 |          0 |       106 |   0.00 |
+| OLOGIC                      |    0 |     0 |          0 |       106 |   0.00 |
++-----------------------------+------+-------+------------+-----------+--------+
+
+
+5. Clocking
+-----------
+
++------------+------+-------+------------+-----------+-------+
+|  Site Type | Used | Fixed | Prohibited | Available | Util% |
++------------+------+-------+------------+-----------+-------+
+| BUFGCTRL   |    1 |     0 |          0 |        32 |  3.13 |
+| BUFIO      |    0 |     0 |          0 |        20 |  0.00 |
+| MMCME2_ADV |    0 |     0 |          0 |         5 |  0.00 |
+| PLLE2_ADV  |    0 |     0 |          0 |         5 |  0.00 |
+| BUFMRCE    |    0 |     0 |          0 |        10 |  0.00 |
+| BUFHCE     |    0 |     0 |          0 |        72 |  0.00 |
+| BUFR       |    0 |     0 |          0 |        20 |  0.00 |
++------------+------+-------+------------+-----------+-------+
+
+
+6. Specific Feature
+-------------------
+
++-------------+------+-------+------------+-----------+-------+
+|  Site Type  | Used | Fixed | Prohibited | Available | Util% |
++-------------+------+-------+------------+-----------+-------+
+| BSCANE2     |    0 |     0 |          0 |         4 |  0.00 |
+| CAPTUREE2   |    0 |     0 |          0 |         1 |  0.00 |
+| DNA_PORT    |    0 |     0 |          0 |         1 |  0.00 |
+| EFUSE_USR   |    0 |     0 |          0 |         1 |  0.00 |
+| FRAME_ECCE2 |    0 |     0 |          0 |         1 |  0.00 |
+| ICAPE2      |    0 |     0 |          0 |         2 |  0.00 |
+| PCIE_2_1    |    0 |     0 |          0 |         1 |  0.00 |
+| STARTUPE2   |    0 |     0 |          0 |         1 |  0.00 |
+| XADC        |    0 |     0 |          0 |         1 |  0.00 |
++-------------+------+-------+------------+-----------+-------+
+
+
+7. Primitives
+-------------
+
++----------+------+---------------------+
+| Ref Name | Used | Functional Category |
++----------+------+---------------------+
+| FDRE     | 1161 |        Flop & Latch |
+| LUT2     |  944 |                 LUT |
+| LUT6     |  446 |                 LUT |
+| LUT5     |  185 |                 LUT |
+| OBUF     |  154 |                  IO |
+| IBUF     |   70 |                  IO |
+| LUT4     |   35 |                 LUT |
+| LUT3     |   33 |                 LUT |
+| CARRY4   |   32 |          CarryLogic |
+| LUT1     |   26 |                 LUT |
+| DSP48E1  |   16 |    Block Arithmetic |
+| FDSE     |    1 |        Flop & Latch |
+| BUFG     |    1 |               Clock |
++----------+------+---------------------+
+
+
+8. Black Boxes
+--------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+
+9. Instantiated Netlists
+------------------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+
+# report_timing_summary
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Mon Apr 13 19:44:14 2026
+| Host         : aditya-ranjan-Vostro-3500 running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_timing_summary
+| Design       : mme
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (1178)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (4734)
+5. checking no_input_delay (69)
+6. checking no_output_delay (154)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (1178)
+---------------------------
+ There are 1178 register/latch pins with no clock driven by root clock pin: clk (HIGH)
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (4734)
+---------------------------------------------------
+ There are 4734 pins that are not constrained for maximum delay. (HIGH)
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (69)
+-------------------------------
+ There are 69 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (154)
+---------------------------------
+ There are 154 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+         NA           NA                     NA                   NA           NA           NA                     NA                   NA           NA           NA                      NA                    NA  
+
+
+There are no user specified timing constraints.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+# write_checkpoint -force synth.dcp
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2774.316 ; gain = 0.000 ; free physical = 359 ; free virtual = 6742
+INFO: [Common 17-1381] The checkpoint '/home/aditya-ranjan/Desktop/PE/systolic_array/synth.dcp' has been generated.
+# exit
+INFO: [Common 17-206] Exiting Vivado at Mon Apr 13 19:44:14 2026...

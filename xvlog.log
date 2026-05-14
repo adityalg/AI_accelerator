@@ -1,0 +1,16 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/mme.sv" into library work
+INFO: [VRFC 10-311] analyzing module mme
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo_controller.sv" into library work
+INFO: [VRFC 10-311] analyzing module fifo_controller
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/buffer.sv" into library work
+INFO: [VRFC 10-311] analyzing module buffer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe4x4.v" into library work
+INFO: [VRFC 10-311] analyzing module pe4x4
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/pe_v2.v" into library work
+INFO: [VRFC 10-311] analyzing module pe_v2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/aditya-ranjan/Desktop/PE/systolic_array/rtl/op_buffer.v" into library work
+INFO: [VRFC 10-311] analyzing module op_buffer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/aditya-ranjan/Desktop/PE/systolic_array/tb/mme_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module mme_tb
