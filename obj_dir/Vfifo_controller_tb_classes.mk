@@ -25,38 +25,34 @@ VM_TRACE_VCD = 1
 ### Object file lists...
 # Generated module classes, fast-path, compile with highest optimization
 VM_CLASSES_FAST += \
-	Vfifo_controller_tb \
-	Vfifo_controller_tb___024root__DepSet_h52e0b4d6__0 \
-	Vfifo_controller_tb___024root__DepSet_h17ccab55__0 \
+  Vfifo_controller_tb \
+  Vfifo_controller_tb___024root__0 \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
 VM_CLASSES_SLOW += \
-	Vfifo_controller_tb__ConstPool_0 \
-	Vfifo_controller_tb___024root__Slow \
-	Vfifo_controller_tb___024root__DepSet_h52e0b4d6__0__Slow \
-	Vfifo_controller_tb___024root__DepSet_h17ccab55__0__Slow \
-	Vfifo_controller_tb___024unit__Slow \
-	Vfifo_controller_tb___024unit__DepSet_hbac8c417__0__Slow \
+  Vfifo_controller_tb__ConstPool__0__Slow \
+  Vfifo_controller_tb___024root__Slow \
+  Vfifo_controller_tb___024root__0__Slow \
+  Vfifo_controller_tb___024unit__Slow \
 
 # Generated support classes, fast-path, compile with highest optimization
 VM_SUPPORT_FAST += \
-	Vfifo_controller_tb__Trace__0 \
+  Vfifo_controller_tb__Trace__0 \
 
 # Generated support classes, non-fast-path, compile with low/medium optimization
 VM_SUPPORT_SLOW += \
-	Vfifo_controller_tb__Syms \
-	Vfifo_controller_tb__Trace__0__Slow \
-	Vfifo_controller_tb__TraceDecls__0__Slow \
+  Vfifo_controller_tb__Syms__Slow \
+  Vfifo_controller_tb__Trace__0__Slow \
+  Vfifo_controller_tb__TraceDecls__0__Slow \
 
 # Global classes, need linked once per executable, fast-path, compile with highest optimization
 VM_GLOBAL_FAST += \
-	verilated \
-	verilated_vcd_c \
-	verilated_timing \
-	verilated_threads \
+  verilated \
+  verilated_vcd_c \
+  verilated_timing \
+  verilated_threads \
 
 # Global classes, need linked once per executable, non-fast-path, compile with low/medium optimization
 VM_GLOBAL_SLOW += \
-
 
 # Verilated -*- Makefile -*-

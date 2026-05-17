@@ -2,21 +2,13 @@
 `include "global.svh"
 `endif
 /* verilator lint_off UNUSEDSIGNAL */
-module pe_v2 #(
-    // parameter N = 4,
-    // parameter W = 16,
-    // parameter ACC_WIDTH = 40,
-    // parameter OUT_WIDTH = (2*W)
-)(
+module pe_v2(
     input clk,
     input rst_n,
-
     input signed [W-1:0] inA,
     input signed [W-1:0] inB,
-
     output signed [W-1:0] outA,
     output signed [W-1:0] outB,
-
     output signed [OUT_WIDTH-1:0] outS,
 
     output out_valid,
@@ -34,11 +26,10 @@ module pe_v2 #(
 
   always @(posedge clk) begin
     if(!rst_n || flush_acc) begin
-        inA_reg <= 0;
-        inB_reg <= 0;
+        inA_reg <= {W{1'b0}};
+        inB_reg <= {W{1'b0}};
         in_valid_r_a <= 0;
         in_valid_r_b <= 0;
-
         pass_valid_a<= 0;
         pass_valid_b <= 0;
     end else begin
@@ -46,7 +37,6 @@ module pe_v2 #(
         inB_reg <= inB;
         in_valid_r_a <= in_valid_a;
         in_valid_r_b <= in_valid_b;
-
         pass_valid_a <= in_valid_a;
         pass_valid_b <= in_valid_b;
     end
@@ -65,22 +55,15 @@ module pe_v2 #(
         outB_r <= 0;
         in_valid_r2_a <= 0;
         in_valid_r2_b <= 0;
-        // pass_valid_a<= 0;
-        // pass_valid_b <= 0;
     end else begin
         product_reg <= inA_reg * inB_reg;
         outA_r <= inA_reg;
         outB_r <= inB_reg;
         in_valid_r2_a <= in_valid_r_a;
         in_valid_r2_b <= in_valid_r_b;
-        // pass_valid_a <= in_valid_r_a;
-        // pass_valid_b <= in_valid_r_b;
 
     end
   end
-
-//   assign outA = outA_r;
-//   assign outB = outB_r;
   assign outA = inA_reg;
   assign outB = inB_reg;
 
@@ -108,20 +91,13 @@ module pe_v2 #(
   wire last_mac;
   assign last_mac = (counter == N-1) & (in_valid_r2_a & in_valid_r2_b);
 
-  reg signed [ACC_WIDTH-1:0] acc_next;
+   reg signed [ACC_WIDTH-1:0] acc_next;
+    always @(*) begin
+        if      (overflow)  acc_next = OUT_MAX;    // clamp high
+        else if (underflow) acc_next = OUT_MIN;    // clamp low
+        else                acc_next = acc_next_i; // normal
+    end
 
- always @(*) begin
-
-    if(overflow)
-        acc_next = OUT_MAX;
-
-    else if(underflow)
-        acc_next = OUT_MIN;
-
-    else
-        acc_next = acc_next_i;
-
-end
   // sequential update (THIS is the key part)
   always @(posedge clk) begin
     if(!rst_n || flush_acc) begin

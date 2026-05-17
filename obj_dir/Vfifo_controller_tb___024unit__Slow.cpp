@@ -3,22 +3,21 @@
 // See Vfifo_controller_tb.h for the primary calling header
 
 #include "Vfifo_controller_tb__pch.h"
-#include "Vfifo_controller_tb__Syms.h"
-#include "Vfifo_controller_tb___024unit.h"
 
-void Vfifo_controller_tb___024unit___ctor_var_reset(Vfifo_controller_tb___024unit* vlSelf);
 
-Vfifo_controller_tb___024unit::Vfifo_controller_tb___024unit(Vfifo_controller_tb__Syms* symsp, const char* v__name)
-    : VerilatedModule{v__name}
-    , vlSymsp{symsp}
- {
+Vfifo_controller_tb___024unit::Vfifo_controller_tb___024unit() = default;
+Vfifo_controller_tb___024unit::~Vfifo_controller_tb___024unit() = default;
+
+void Vfifo_controller_tb___024unit::ctor(Vfifo_controller_tb__Syms* symsp, const char* namep) {
+    vlSymsp = symsp;
+    vlNamep = strdup(Verilated::catName(vlSymsp->name(), namep));
     // Reset structure values
-    Vfifo_controller_tb___024unit___ctor_var_reset(this);
 }
 
 void Vfifo_controller_tb___024unit::__Vconfigure(bool first) {
     (void)first;  // Prevent unused variable warning
 }
 
-Vfifo_controller_tb___024unit::~Vfifo_controller_tb___024unit() {
+void Vfifo_controller_tb___024unit::dtor() {
+    VL_DO_DANGLING(std::free(const_cast<char*>(vlNamep)), vlNamep);
 }

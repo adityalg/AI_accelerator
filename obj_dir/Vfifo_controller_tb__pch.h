@@ -5,7 +5,6 @@
 // unless using verilator public meta comments.
 // Suggest use Vfifo_controller_tb.h instead.
 
-
 #ifndef VERILATED_VFIFO_CONTROLLER_TB__PCH_H_
 #define VERILATED_VFIFO_CONTROLLER_TB__PCH_H_  // guard
 

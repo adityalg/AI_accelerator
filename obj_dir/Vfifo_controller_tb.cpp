@@ -50,11 +50,11 @@ void Vfifo_controller_tb::eval_step() {
     vlSymsp->__Vm_activity = true;
     vlSymsp->__Vm_deleter.deleteAll();
     if (VL_UNLIKELY(!vlSymsp->__Vm_didInit)) {
-        vlSymsp->__Vm_didInit = true;
         VL_DEBUG_IF(VL_DBG_MSGF("+ Initial\n"););
         Vfifo_controller_tb___024root___eval_static(&(vlSymsp->TOP));
         Vfifo_controller_tb___024root___eval_initial(&(vlSymsp->TOP));
         Vfifo_controller_tb___024root___eval_settle(&(vlSymsp->TOP));
+        vlSymsp->__Vm_didInit = true;
     }
     VL_DEBUG_IF(VL_DBG_MSGF("+ Eval\n"););
     Vfifo_controller_tb___024root___eval(&(vlSymsp->TOP));
@@ -64,7 +64,7 @@ void Vfifo_controller_tb::eval_step() {
 
 //============================================================
 // Events and timing
-bool Vfifo_controller_tb::eventsPending() { return !vlSymsp->TOP.__VdlySched.empty(); }
+bool Vfifo_controller_tb::eventsPending() { return !vlSymsp->TOP.__VdlySched.empty() && !contextp()->gotFinish(); }
 
 uint64_t Vfifo_controller_tb::nextTimeSlot() { return vlSymsp->TOP.__VdlySched.nextTimeSlot(); }
 
@@ -81,7 +81,9 @@ const char* Vfifo_controller_tb::name() const {
 void Vfifo_controller_tb___024root___eval_final(Vfifo_controller_tb___024root* vlSelf);
 
 VL_ATTR_COLD void Vfifo_controller_tb::final() {
+    contextp()->executingFinal(true);
     Vfifo_controller_tb___024root___eval_final(&(vlSymsp->TOP));
+    contextp()->executingFinal(false);
 }
 
 //============================================================
@@ -114,7 +116,7 @@ VL_ATTR_COLD static void trace_init(void* voidSelf, VerilatedVcd* tracep, uint32
             "Turning on wave traces requires Verilated::traceEverOn(true) call before time 0.");
     }
     vlSymsp->__Vm_baseCode = code;
-    tracep->pushPrefix(std::string{vlSymsp->name()}, VerilatedTracePrefixType::SCOPE_MODULE);
+    tracep->pushPrefix(vlSymsp->name(), VerilatedTracePrefixType::SCOPE_MODULE);
     Vfifo_controller_tb___024root__trace_decl_types(tracep);
     Vfifo_controller_tb___024root__trace_init_top(vlSelf, tracep);
     tracep->popPrefix();
@@ -130,6 +132,6 @@ VL_ATTR_COLD void Vfifo_controller_tb::traceBaseModel(VerilatedTraceBaseC* tfp, 
             " use --trace-fst with VerilatedFst object, and --trace-vcd with VerilatedVcd object");
     }
     stfp->spTrace()->addModel(this);
-    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->TOP));
+    stfp->spTrace()->addInitCb(&trace_init, &(vlSymsp->TOP), name(), false, 181);
     Vfifo_controller_tb___024root__trace_register(&(vlSymsp->TOP), stfp->spTrace());
 }

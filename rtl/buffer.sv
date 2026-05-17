@@ -3,7 +3,7 @@
 // `endif 
 
 module buffer #(
-    parameter int WIDTH = 32,   // Line WIDTH of buffer
+    parameter int WIDTH = 16,   // Line WIDTH of buffer
     parameter int SIZE = 1024,   // number of buffer lines
     parameter INIT = 1,
     parameter string INIT_FILE = ""

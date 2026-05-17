@@ -323,7 +323,7 @@ module fifo_controller_tb;
     );
 
     // ================= CLOCK =================
-    always #5 clk = ~clk;
+    always #5 clk <= ~clk;
 
     // ================= CHECK TASK =================
     task check_fifo(

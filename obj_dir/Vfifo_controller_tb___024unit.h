@@ -11,15 +11,18 @@
 
 class Vfifo_controller_tb__Syms;
 
-class alignas(VL_CACHE_LINE_BYTES) Vfifo_controller_tb___024unit final : public VerilatedModule {
+class alignas(VL_CACHE_LINE_BYTES) Vfifo_controller_tb___024unit final {
   public:
 
     // INTERNAL VARIABLES
-    Vfifo_controller_tb__Syms* const vlSymsp;
+    Vfifo_controller_tb__Syms* vlSymsp;
+    const char* vlNamep;
 
     // CONSTRUCTORS
-    Vfifo_controller_tb___024unit(Vfifo_controller_tb__Syms* symsp, const char* v__name);
+    Vfifo_controller_tb___024unit();
     ~Vfifo_controller_tb___024unit();
+    void ctor(Vfifo_controller_tb__Syms* symsp, const char* namep);
+    void dtor();
     VL_UNCOPYABLE(Vfifo_controller_tb___024unit);
 
     // INTERNAL METHODS
