@@ -125,7 +125,7 @@ module mme_tb;
         // @(posedge clk);
         // rst_n = '1;
         
-        #2000;
+        #1000;
         @(posedge clk);
         feed_done = 1;
         flush_acc = 1;

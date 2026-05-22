@@ -11,21 +11,18 @@ module fifo_controller (
     // buffer interface A
     output logic [$clog2(BUF_SIZE)-1:0] buf_addr_a, // which address to read next
     output logic buf_req_a,
-
     input logic [W*B-1:0] buffer_in_a,
     input logic buffer_in_valid_a,
 
     // buffer interface B
     output logic [$clog2(BUF_SIZE)-1:0] buf_addr_b,
     output logic buf_req_b,
-
     input logic [W*B-1:0] buffer_in_b,
     input logic buffer_in_valid_b,
 
     // output to PE array
     output logic [W-1:0] fifo_out_a[0:FIF_LINES-1],
     output logic [FIF_LINES-1:0] fifo_out_valid_a,
-
     output logic [W-1:0] fifo_out_b[0:FIF_LINES-1],
     output logic [FIF_LINES-1:0] fifo_out_valid_b,
 
@@ -115,7 +112,7 @@ module fifo_controller (
   logic [$clog2(BUF_SIZE)-1:0] addr_reg_a;
   logic [$clog2(BUF_SIZE)-1:0] addr_reg_b;
 
-  logic [$clog2(N/B)-1:0] line_ctr; // tells which B wide grp to write
+  logic [$clog2(N/B)-1:0] line_ctr; // tells which fifo pair to write
   logic [$clog2(N)-1:0] col_ctr;
 
   logic  [N-1:0] en_sig;
@@ -144,7 +141,7 @@ module fifo_controller (
     next_state = RESET;
     case (state)
         RESET: next_state = INTER;
-       INTER: next_state =(load_ctr == ((N*N)/B)-1)? FEED: INTER;
+       INTER: next_state =(load_ctr == ((N*N)/(2*B)-1))? FEED: INTER;
         FEED: next_state = feed_done ? RESET : FEED;
         default :next_state = RESET;
     endcase
@@ -279,10 +276,10 @@ module fifo_controller (
 
         buf_req_b = '1;
         buf_addr_b = addr_reg_b;
-        // FIX 2: was {en_sig[0],en_sig[1],en_sig[2],en_sig[3]}
-        // (hardcoded for N=4, bit-reversed).  Now: direct assign.
-        fifo_ren_a = en_sig;
-        fifo_ren_b = en_sig;
+        for (int i = 0; i < N; i++) begin
+    fifo_ren_a[i] = en_sig[i] & ~fifo_empty_a[i];
+    fifo_ren_b[i] = en_sig[i] & ~fifo_empty_b[i];
+end
 
         for (int i = 0; i < FIF_LINES; i++) begin
           fifo_out_a[i] = fifo_dout_a[i];
