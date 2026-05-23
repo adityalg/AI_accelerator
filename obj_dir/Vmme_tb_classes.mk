@@ -113,6 +113,7 @@ VM_SUPPORT_FAST += \
   Vmme_tb__Trace__38 \
   Vmme_tb__Trace__39 \
   Vmme_tb__Trace__40 \
+  Vmme_tb__Trace__41 \
 
 # Generated support classes, non-fast-path, compile with low/medium optimization
 VM_SUPPORT_SLOW += \

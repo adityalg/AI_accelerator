@@ -44,16 +44,22 @@ module pe_v2(
     assign outA = inA_reg;
     assign outB = inB_reg;
 
+    wire zero_s1;
+assign zero_s1 = ((inA_reg == 0) || (inB_reg == 0));
     // ================= STAGE 2: MULTIPLY (1 cycle) =================
     // Combinational Booth multiplier; result registered here.
     wire [2*W-1:0] product_comb;
+    wire [W-1:0] mult_A;
+    wire [W-1:0] mult_B;
 
+    assign mult_A = zero_s1 ? 0 : inA_reg;
+    assign mult_B = zero_s1 ? 0 : inB_reg;
     Booth_Multiplier mult (
-        .M (inA_reg),        // 8-bit signed
-        .Q (inB_reg),        // 8-bit signed
+        .M (mult_A),        // 8-bit signed
+        .Q (mult_B),        // 8-bit signed
         .product (product_comb)   // 16-bit result
     );
-
+    reg zero_s2;
     reg signed [2*W-1:0] product_reg;
     reg in_valid_r2_a, in_valid_r2_b;
     // outA_r / outB_r kept for structural symmetry (used by downstream if needed)
@@ -66,12 +72,14 @@ module pe_v2(
             outB_r       <= 0;
             in_valid_r2_a <= 1'b0;
             in_valid_r2_b <= 1'b0;
+            zero_s2<= 1'b0;
         end else begin
-            product_reg   <= product_comb;   // register combinational result
+            product_reg <= zero_s1 ? 0 : product_comb;   // register combinational result
             outA_r        <= inA_reg;
             outB_r        <= inB_reg;
             in_valid_r2_a <= in_valid_r_a;
             in_valid_r2_b <= in_valid_r_b;
+            zero_s2 <=zero_s1;
         end
     end
 
@@ -107,8 +115,15 @@ module pe_v2(
             acc     <= 0;
             counter <= 0;
         end else if (in_valid_r2_a & in_valid_r2_b) begin
-            acc     <= last_mac ? 0 : acc_next;
+           if(zero_s2) begin
+              acc <= last_mac ? 0 : acc;
+              counter <= (counter == N-1) ? 0 : counter + 1;
+        end
+
+            else begin
+            acc <= last_mac ? 0 : acc_next;
             counter <= (counter == N-1) ? 0 : counter + 1;
+    end
         end
     end
 
