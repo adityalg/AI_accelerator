@@ -6,11 +6,11 @@
         input clk,
         input rst_n,
         input flush_acc,   
-        input [FIF_LINES-1:0] in_valid_a ,
-        input [FIF_LINES-1:0] in_valid_b  ,
+        input [FIF_LINES-1:0] in_valid_a,
+        input [FIF_LINES-1:0] in_valid_b,
 
         // inputs from fifo controller
-          input  [N*W-1:0]fifo_A_flat,
+          input  [N*W-1:0] fifo_A_flat,
           input  [N*W-1:0] fifo_B_flat,
 
         // four output buses
@@ -18,9 +18,9 @@
           output reg [N-1:0]valid_row
     );
 
-    wire [W-1:0] A [0:N-1][0:N];
-    wire [W-1:0] B_mat [0:N][0:N-1];
-    wire [OUT_WIDTH-1:0] S [0:N-1][0:N-1];
+    wire signed [W-1:0] A [0:N-1][0:N];
+    wire signed [W-1:0] B_mat [0:N][0:N-1];
+    wire signed [OUT_WIDTH-1:0] S [0:N-1][0:N-1];
     wire valid [0:N-1][0:N-1];
     wire pass_a [0:N-1][0:N];
     wire pass_b [0:N][0:N-1];
@@ -69,7 +69,7 @@
    /* verilator lint_off BLKSEQ */
 
     integer r, c;
-    reg found;
+    //reg found;
 
     always @(posedge clk) begin
         if (!rst_n) begin
@@ -78,16 +78,16 @@
         end else begin
 
             valid_row <= {N{1'b0}};   // clear all valids each cycle
-
+            outputbus_flat <= {(N*OUT_WIDTH){1'b0}};
             for (r = 0; r < N; r = r+1) begin
 
-                found = 0;   // blocking: resets per row, per cycle
+                //found = 0;   // blocking: resets per row, per cycle
 
                 for (c = 0; c < N; c = c+1) begin
-                    if (valid[r][c] && !found) begin
+                    if (valid[r][c]) begin
                         outputbus_flat[r*OUT_WIDTH +: OUT_WIDTH] <= S[r][c];
                         valid_row[r] <= 1'b1;
-                        found = 1;   // blocking: prevents later cols overwriting
+                        //found = 1;   // blocking: prevents later cols overwriting
                     end
                 end
 

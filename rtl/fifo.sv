@@ -10,7 +10,7 @@
 //  With empty stuck at 1, no FIFO is ever read → outputs
 //  stay zero forever.
 //
-//  Fix:  assign empty = (count == 0);   ← always correct
+//  Fix:  assign empty = (count == 0);  
 module fifo #(
     // parameter int W = 16,       // WORD SIZE
     parameter int DEPTH = 16

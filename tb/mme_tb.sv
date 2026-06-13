@@ -3,9 +3,10 @@
 `ifndef GLOBAL_SVH
 `include "global.svh"
 `endif 
-
+/* verilator lint_off UNDRIVEN */
 /* verilator lint_off UNUSEDSIGNAL */
 /* verilator lint_off PINCONNECTEMPTY */
+/* verilator lint_off UNUSEDPARAM */
 
 module mme_tb;
 
@@ -42,11 +43,17 @@ module mme_tb;
     logic [N-1:0] valid_row;
     logic flush_acc;
     logic feed_done;
-
+     logic  [$clog2(SIZE)-1:0] read_address;
+    logic read_enable;
+    logic signed [OUT_WIDTH-1:0] read_data;
+    logic read_valid;
+    logic  [$clog2(SIZE)-1:0] write_address;
+    logic  signed [OUT_WIDTH-1:0] write_data;
+    logic write_enable;
     // ================= BUFFER INSTANCES =================
     buffer #(
         .WIDTH(W*B),
-        .SIZE(BUF_SIZE),
+        .SIZE_BUFFER_LINES(BUF_SIZE),
         .INIT(INIT),
         .INIT_FILE(INIT_FILE_A)
     ) ibuf_a_inst (
@@ -63,7 +70,7 @@ module mme_tb;
 
     buffer #(
         .WIDTH(W*B),
-        .SIZE(BUF_SIZE),
+        .SIZE_BUFFER_LINES(BUF_SIZE),
         .INIT(INIT),
         .INIT_FILE(INIT_FILE_B)
     ) ibuf_b_inst (
@@ -108,8 +115,15 @@ module mme_tb;
     op_buffer obuf_inst (
         .clk(clk),
         .rst_n(rst_n),
-        .outputbus_flat(outputbus_flat),
-        .valid_row(valid_row)
+     .outputbus_flat(outputbus_flat),
+       .valid_row(valid_row)
+        //.read_address(read_address),
+       // .read_enable(read_enable),
+       // .read_data(read_data),
+       // .read_valid(read_valid),
+      //  .write_address(write_address),
+       // .write_data(write_data),
+       // .write_enable(write_enable)
     );
 
 
@@ -120,11 +134,12 @@ module mme_tb;
     initial begin
         clk ='0;
         rst_n = '0;
+        feed_done = 0;
+        flush_acc=0;
         #10;
         rst_n = 1;
         // @(posedge clk);
         // rst_n = '1;
-        
         #1000;
         @(posedge clk);
         feed_done = 1;
@@ -138,3 +153,5 @@ module mme_tb;
 endmodule
 /* verilator lint_on UNUSEDSIGNAL */
 /* verilator lint_on PINCONNECTEMPTY */
+/* verilator lint_on UNDRIVEN */
+/* verilator lint_on UNUSEDPARAM */

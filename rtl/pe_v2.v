@@ -108,7 +108,7 @@ assign zero_s1 = ((inA_reg == 0) || (inB_reg == 0));
         else                acc_next = acc_next_i;
     end
 
-    wire last_mac = (counter == N-1) & (in_valid_r2_a & in_valid_r2_b);
+    wire last_mac = (counter == N-1) && (in_valid_r2_a & in_valid_r2_b);
 
     always @(posedge clk) begin
         if (!rst_n || flush_acc) begin
@@ -129,7 +129,7 @@ assign zero_s1 = ((inA_reg == 0) || (inB_reg == 0));
 
     // ================= OUTPUT =================
     assign out_valid = last_mac;
-    assign outS      = acc_next[OUT_WIDTH-1:0];
+    assign outS = acc_next[OUT_WIDTH-1:0];
 
 endmodule
 /* verilator lint_on UNUSEDSIGNAL */

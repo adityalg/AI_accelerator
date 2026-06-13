@@ -10,7 +10,7 @@ module op_buffer (
 
 );
 
-localparam SIZE = N*N;
+//localparam SIZE = N*N;
 localparam BLOCK = OUT_WIDTH;
 integer i,r;
 reg [BLOCK-1:0] mem [0:SIZE-1];
