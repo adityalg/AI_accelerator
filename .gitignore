@@ -1,2 +1,9 @@
 cocotb/
 obj_dir/
+
+# Simulation / waveform outputs
+*.vcd
+sim.out
+
+# Editor configuration
+.vscode/
